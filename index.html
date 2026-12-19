@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#25566a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="يسير"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>منصة يسير التعليمية</title>
+<meta name="description" content="موقع تعليمي عربي مجاني لتدريب مهارات لغتي والرياضيات للصفوف الأولية بالصوت والألعاب">
+<style>:root{--bg:#f4f1e8;--ink:#1f3540;--pri:#25566a;--pri2:#3a7a92;--acc:#e0a63c;--ok:#4f9a5b;--no:#c4553b;--card:#fff;--line:#e3ddcc;--soft:#e8f0f3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(16px,2.2vw,22px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;line-height:1.7;touch-action:manipulation}
+header{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:var(--pri);color:#fff;position:sticky;top:0;z-index:20}
+header .logo{background:none;border:0;color:#fff;font:inherit;font-size:1.1rem;cursor:pointer}
+.hb{display:flex;gap:.4rem;align-items:center}
+main{max-width:900px;margin:0 auto;padding:1rem 1rem 3rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ib{background:rgba(255,255,255,.18);border:0;border-radius:14px;min-width:46px;min-height:46px;color:inherit;font-size:1.2rem}
+main .ib{background:var(--soft);color:var(--pri)}
+.chip{background:var(--soft);border:2px solid transparent;color:var(--pri);border-radius:999px;padding:.35rem 1rem;min-height:44px}
+.chip.on{background:var(--pri);color:#fff}
+.chip.big{font-size:1.8rem;padding:.4rem 1.2rem;margin:.2rem}
+.chip.bad,.big.bad{background:#fbe6e1;color:var(--no)}
+.big{background:#fff;border:3px solid var(--pri);color:var(--pri);border-radius:22px;min-height:68px;padding:.5rem 1.2rem;font-size:1.15rem;font-weight:700;box-shadow:0 3px 0 var(--pri)}
+.big:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pri)}
+.big.pri{background:var(--pri);color:#fff}
+.big.good{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 3px 0 #356b3f}
+.big.bad{border-color:var(--no);box-shadow:0 3px 0 var(--no)}
+.card{background:var(--card);border-radius:26px;padding:1.2rem;margin:1rem 0;box-shadow:0 4px 14px rgba(37,86,106,.08);border:1px solid var(--line)}
+.center{text-align:center}
+.hero{font-size:4rem}
+h1{font-size:1.6rem;margin:.3rem 0}h2{margin:0;font-size:1.25rem}h3{margin:.8rem 0 .4rem}
+.muted{color:#5d7480;font-size:.9rem}.warn{color:var(--no);font-weight:700}
+.note{background:#fff7e0;border:1px dashed var(--acc);padding:.6rem 1rem;border-radius:14px;font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0}
+.big.sub{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem}
+.big.sub small{font-size:.8rem;font-weight:400}.ico{font-size:3rem}
+.big.av{display:flex;flex-direction:column;align-items:center;min-height:120px}.big.av span{font-size:2.6rem}.big.av small{font-size:.8rem;font-weight:400}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}.row.between{justify-content:space-between}
+.bar{display:flex;align-items:center;gap:.7rem;margin:.4rem 0 .8rem}.bar h2{flex:1}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+.list{display:flex;flex-direction:column;gap:.8rem}
+.skill{background:#fff;border:2px solid var(--line);border-radius:20px;padding:.8rem 1rem;text-align:right;display:flex;flex-direction:column;gap:.3rem;min-height:70px}
+.skill:active{background:var(--soft)}
+.gt{font-size:.75rem;color:#fff;background:var(--pri2);border-radius:8px;padding:0 .5rem;align-self:flex-start}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i,.prog i{width:12px;height:12px;border-radius:50%;background:#d9e1e4;display:block}.dots i.f,.prog i.f{background:var(--ok)}.prog i.c{background:var(--acc);transform:scale(1.3)}
+.prog{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.expl{font-size:1.15rem}
+.demo{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin:.6rem 0}
+.obj{background:#fff;border:2px solid var(--line);border-radius:20px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.ot{font-size:.95rem}.tag{color:#fff;border-radius:999px;padding:.1rem .8rem;font-size:.8rem}
+.q{padding:1.2rem}
+.prompt{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:1.25rem;font-weight:700;margin-bottom:.6rem}
+.ctx{text-align:center;margin:.5rem 0}
+.textbox{background:var(--soft);border-radius:16px;padding:.8rem 1rem;font-size:1.6rem;text-align:center;margin:.4rem 0}.textbox.small{font-size:1.1rem;text-align:right}.textbox.long{font-size:1.5rem;text-align:right;line-height:2.2}
+.bignum{font-size:3rem;font-weight:700;color:var(--pri);letter-spacing:.1em}.bignum .hl,.hl{background:var(--acc);color:#fff;border-radius:10px;padding:0 .2em}
+.mx{unicode-bidi:isolate;display:inline-block}
+.eq{font-size:2.4rem;font-weight:700;margin:.4rem 0}
+.box{display:inline-block;min-width:1.6em;border:3px dashed var(--pri);border-radius:10px;color:var(--pri)}
+.cmp{font-size:2.6rem;font-weight:700}.cmprow{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.objs{font-size:2rem;line-height:1.3;display:inline-block}.objs .dim{filter:grayscale(1);opacity:.3}
+.vert{display:inline-block;font-size:2.4rem;font-weight:700;text-align:right;line-height:1.3}.vert div{text-align:right;position:relative;padding-left:1.4em}.vert em{position:absolute;left:0;font-style:normal}.vert u{text-decoration:none;display:block;border-bottom:4px solid var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:.8rem 0}
+.opts.grid{grid-template-columns:repeat(2,1fr)}
+.opt{background:#fff;border:3px solid var(--pri2);border-radius:22px;min-height:78px;padding:.5rem;font-size:1.5rem;font-weight:700;color:var(--pri);box-shadow:0 3px 0 var(--pri2)}
+.opt small{display:block;font-size:.75rem;font-weight:400}
+.opt.bigopt{font-size:2.2rem}.opt .shape{width:84px;height:84px}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{background:#fbe6e1;border-color:var(--no);color:var(--no);opacity:.7}.opt.hint{animation:pulse 1s infinite;border-color:var(--acc)}
+.fields{display:flex;gap:1rem;justify-content:center;margin:.6rem 0}
+.fld{min-width:130px;min-height:78px;background:#fff;border:3px solid var(--line);border-radius:18px;font-size:2.4rem;font-weight:700;color:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}.fld.on{border-color:var(--acc);background:#fffaf0}.fld small{font-size:.75rem;font-weight:400}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:340px;margin:.6rem auto}.pad button{min-height:62px;border-radius:16px;border:2px solid var(--pri2);background:#fff;font-size:1.6rem;font-weight:700;color:var(--pri)}.pad .ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slots,.pool{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.7rem 0;min-height:64px}
+.slot{min-width:88px;min-height:64px;border:3px dashed var(--pri2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;padding:.2rem .6rem;background:#fbfdfe}.slot.full{border-style:solid;background:#fff}.slot.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slots.wide .slot,.pool.wide .tile{flex:1 1 100%;font-size:1rem}
+.tile{min-height:60px;min-width:68px;padding:.3rem 1rem;background:#fff6dc;border:3px solid var(--acc);border-radius:16px;font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;touch-action:none}
+.tile.sel{outline:4px solid var(--pri);background:#fff}.tile.used{opacity:.25;pointer-events:none}.tile.dragging{opacity:.3}.tile.placed{background:var(--ok);color:#fff;border-color:var(--ok);cursor:default;margin:.2rem}
+.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.baskets{display:flex;gap:.8rem;flex-wrap:wrap}.basket{flex:1 1 140px;min-height:130px;border:3px dashed var(--pri2);border-radius:20px;padding:.5rem;background:#f9fcfd;text-align:center}.basket .in{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center}
+.cv{width:min(100%,320px);aspect-ratio:1;background:#fff;border:3px solid var(--pri2);border-radius:20px;display:block;margin:.6rem auto;touch-action:none}.cv.wide{width:min(100%,520px);aspect-ratio:360/200}
+.hid{display:none}
+.rate{margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;align-items:center;border-top:2px dashed var(--line);padding-top:.8rem}
+.stepper{display:flex;gap:.6rem;align-items:center;font-size:1.1rem}.stepper button{width:48px;height:48px;border-radius:50%;border:2px solid var(--pri);background:#fff;font-size:1.5rem}.stepper b{font-size:1.6rem;min-width:2ch;text-align:center}
+.msg{min-height:2rem;text-align:center;font-size:1.2rem;font-weight:700;margin:.4rem 0}.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.stars{font-size:3.5rem}.stars span{filter:grayscale(1);opacity:.3;display:inline-block}.stars span.on{filter:none;opacity:1;animation:pop .6s both}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.confetti i{position:absolute;top:-10px;width:10px;height:16px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{top:105%;transform:rotate(720deg)}}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;z-index:90}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:80;padding:1rem}.mbox{background:#fff;border-radius:24px;padding:1.2rem;max-width:460px;width:100%;display:flex;flex-direction:column;gap:.7rem}
+.mbox input[type=password],.mbox input[type=text]{font-size:1.5rem;padding:.6rem;border:2px solid var(--line);border-radius:14px;text-align:center}
+input,select,textarea{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem;background:#fff;min-height:44px}textarea{width:100%;min-height:90px}
+form.row input[name=n]{flex:1;min-width:150px}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.mc{aspect-ratio:1;border:3px solid var(--pri);border-radius:20px;background:var(--pri);color:#fff;font-size:2rem;position:relative;perspective:600px;padding:0}.mc .b{display:none;font-size:1.2rem;color:var(--ink);line-height:1.3;padding:.2rem}.mc.open,.mc.match{background:#fff}.mc.open .f,.mc.match .f{display:none}.mc.open .b,.mc.match .b{display:block;font-size:1.7rem}.mc.match{border-color:var(--ok);background:#e6f4e8}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;margin:.6rem 0;background:#fff}.tbl th,.tbl td{border:1px solid var(--line);padding:.3rem .5rem;text-align:right}.tbl th{background:var(--soft)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem .8rem;margin:.4rem 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.eo{border-bottom:1px solid var(--line);padding:.4rem 0}.ot2{flex:1 1 300px;font-size:.85rem}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;margin:0 .3em}.frac i{display:block;width:100%;border-top:4px solid currentColor}
+.pie,.shape{width:130px;height:130px}.shapecard{text-align:center}.shapecard .shape{width:80px;height:80px}
+.hchart{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:420px;margin:.5rem auto;font-size:.8rem}.hchart span{background:#eef3f5;border-radius:4px;padding:2px 0;font-weight:700}.hchart .on{background:#cfe3ea}.hchart .mk{background:var(--acc);color:#fff}
+.grid-mul{display:flex;flex-direction:column;gap:2px;align-items:center;font-size:1.1rem}
+.nline{width:100%;max-width:420px}
+.filebtn{display:inline-flex;align-items:center;justify-content:center}
+.pq{margin:.8rem 0;padding:.4rem;border-bottom:1px dashed #bbb;break-inside:avoid}.popts{display:flex;gap:1.2rem;flex-wrap:wrap;margin:.3rem 0}.pt{border:1px solid #999;padding:.1rem .6rem;border-radius:8px}.pbox{border:2px solid #999;min-width:130px;min-height:80px;padding:.3rem;text-align:center}.plines{height:90px;background:repeating-linear-gradient(transparent 0 40px,#999 40px 41px)}.ptrace{font-size:8rem;color:#ccc;text-align:center;line-height:1.2}.pb{page-break-after:always}
+@media(max-width:520px){.opts{gap:.5rem}.opt{font-size:1.2rem}.pad{max-width:100%}.mem{grid-template-columns:repeat(3,1fr)}}
+@media print{header,.noprint{display:none!important}body{background:#fff}main{max-width:none;padding:0}.big{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div>
+<script>/* ===== قاعدة بيانات المهارات — مستخرجة من ملفات الخطط الستة (تم التحقق منها بصريًا من صور الصفحات) ===== */
+const LONG = {
+  L: 'أن تتقن الطالبة مهارات لغتي لذوي صعوبات التعلم حتى صفها الحالي بنسبة لا تقل عن 80%',
+  M: 'أن تتقن الطالبة مهارات الرياضيات لذوي صعوبات التعلم حتى صفها الحالي بنسبة لا تقل عن 80%'
+};
+const SUBJECTS = { L: { name: 'لغتي', icon: '📖', color: '#2f6f86' }, M: { name: 'الرياضيات', icon: '🔢', color: '#a65a24' } };
+const GRADES = { 1: 'الصف الأول', 2: 'الصف الثاني', 3: 'الصف الثالث' };
+const LGROUPS = [['م','ب','د','ل'],['ن','ر','ص','ف'],['س','ق','ت','ح'],['أ','ط','ز','و'],['ج','ش','ض','ع'],['ك','خ','ي','ذ'],['هـ','ث','غ','ظ']];
+const SKILLS = [];
+// O(نص الهدف، نسبة الإتقان، المولّد، المعاملات، علامات)  علامات: T = يحتاج تقييم المعلم
+const O = (t, m, gen, p = {}, T = false) => ({ t, m, gen, p, T });
+const S = (id, g, s, title, objs, extra = {}) => SKILLS.push({ id, g, s, title, long: LONG[s], objs: objs.map((o, i) => ({ ...o, id: id + '.' + (i + 1) })), ...extra });
+
+/* ---------- لغتي: الصف الأول (ملف: خطط مادة لغتي صف اول — 12 خطة) ---------- */
+S('g1L01', 1, 'L', 'قراءة الحروف الهجائية كاملة بأصواتها القصيرة والطويلة والساكنة',
+  LGROUPS.map(g => O(`أن تقرأ الطالبة الحروف الهجائية ( ${g.join(' , ')} ) بأصواتها القصيرة والطويلة والساكنة مكتوبة على ورقة بنسبة إتقان 100%`, 100, 'letterRead', { letters: g })),
+  { vis: 'letter' });
+S('g1L02', 1, 'L', 'كتابة الحروف الهجائية كاملة بأشكالها المختلفة من الذاكرة البعيدة',
+  LGROUPS.map(g => O(`أن تكتب الطالبة الحروف الهجائية ( ${g.join(' , ')} ) بأشكالها المختلفة من الذاكرة البعيدة على ورقة بنسبة إتقان 100%`, 100, 'letterWrite', { letters: g }, true)),
+  { vis: 'letterforms' });
+S('g1L03', 1, 'L', 'قراءة كلمات مع الحركة القصيرة والطويلة', [
+  O('أن تقرأ الطالبة كلمات مع الحركة القصيرة ( الفتحة ) والحركة الطويلة ( المد بالألف ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'vowelRead', { v: 'fa' }),
+  O('أن تقرأ الطالبة كلمات مع الحركة القصيرة ( الضمة ) والحركة الطويلة ( المد بالواو ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'vowelRead', { v: 'da' }),
+  O('أن تقرأ الطالبة كلمات مع الحركة القصيرة ( الكسرة ) والحركة الطويلة ( المد بالياء ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'vowelRead', { v: 'ki' })], { vis: 'vowels', book: true });
+S('g1L04', 1, 'L', 'كتابة كلمات مع الحركة القصيرة والطويلة', [
+  O('أن تكتب الطالبة كلمات مع الحركة القصيرة ( الفتحة ) والحركة الطويلة ( المد بالألف ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'vowel:fa' }, true),
+  O('أن تكتب الطالبة كلمات مع الحركة القصيرة ( الضمة ) والحركة الطويلة ( المد بالواو ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'vowel:da' }, true),
+  O('أن تكتب الطالبة كلمات مع الحركة القصيرة ( الكسرة ) والحركة الطويلة ( المد بالياء ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'vowel:ki' }, true)], { vis: 'vowels', book: true });
+S('g1L05', 1, 'L', 'قراءة كلمات فيها ظواهر لغوية ( تنوين الفتح - الضم - الكسر )', [
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الفتح ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'tanween', { k: 'fath' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الضم ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'tanween', { k: 'damm' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الكسر ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'tanween', { k: 'kasr' })], { vis: 'tanween', book: true });
+S('g1L06', 1, 'L', 'كتابة كلمات فيها ظواهر لغوية ( تنوين الفتح - الضم - الكسر )', [
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الفتح ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'tan:fath' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الضم ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'tan:damm' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( تنوين الكسر ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'tan:kasr' }, true)], { vis: 'tanween', book: true });
+S('g1L07', 1, 'L', 'قراءة كلمات فيها ظواهر لغوية ( ال القمرية - ال الشمسية - التضعيف )', [
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( ال القمرية ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'phen', { k: 'moon' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( ال الشمسية ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'phen', { k: 'sun' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( التضعيف ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'phen', { k: 'shadda' })], { vis: 'sunmoon', book: true });
+S('g1L08', 1, 'L', 'كتابة كلمات فيها ظواهر لغوية ( ال القمرية - ال الشمسية - التضعيف )', [
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( ال القمرية ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'moon' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( ال الشمسية ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'sun' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( التضعيف ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'shadda' }, true)], { vis: 'sunmoon', book: true });
+S('g1L09', 1, 'L', 'قراءة كلمات فيها ظواهر لغوية ( التاء المربوطة - التاء المفتوحة - الهاء )', [
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( التاء المفتوحة ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'taa', { k: 'open' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( التاء المربوطة ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'taa', { k: 'tie' }),
+  O('أن تقرأ الطالبة كلمات فيها الظاهرة اللغوية ( الهاء ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'taa', { k: 'haa' })], { vis: 'taa', book: true });
+S('g1L10', 1, 'L', 'كتابة كلمات فيها ظواهر لغوية ( التاء المربوطة - التاء المفتوحة - الهاء )', [
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( التاء المفتوحة ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'taa:open' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( التاء المربوطة ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'taa:tie' }, true),
+  O('أن تكتب الطالبة كلمات فيها الظاهرة اللغوية ( الهاء ) من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'dictate', { bank: 'taa:haa' }, true)], { vis: 'taa', book: true });
+S('g1L11', 1, 'L', 'تحليل الجُمل إلى كلمات والكلمات إلى مقاطع والمقاطع إلى أصوات', [
+  O('أن تحلل الطالبة الجمل إلى كلمات عند إعطائه جُملاً من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'analysis', { k: 'words' }),
+  O('أن تحلل الطالبة الكلمات إلى مقاطع عند إعطائه كلمات من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'analysis', { k: 'syl' }),
+  O('أن تحلل الطالبة المقاطع إلى أصوات عند إعطائه مقاطع من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'analysis', { k: 'sounds' })], { vis: 'analysis', book: true });
+S('g1L12', 1, 'L', 'قراءة نص مشكول عدد كلماته ( 20 ) كلمة', [
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 10 ) كلمة من الكتاب المقرر مكتوباً على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 10 }, true),
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 10 ) كلمة من الكتاب المقرر مكتوباً على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 10 }, true)], { vis: 'read', book: true });
+S('g1L13', 1, 'L', 'كتابة جُمل في حدود كلمتين أو ثلاث كلمات', [
+  O('أن تنسخ الطالبة جُملاً في حدود كلمتين أو ثلاث كلمات من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 3, mode: 'copy' }, true),
+  O('أن تكتب الطالبة جُملاً في حدود كلمتين أو ثلاث كلمات من الكتاب المقرر من الذاكرة القريبة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 3, mode: 'near' }, true),
+  O('أن تكتب الطالبة جُملاً في حدود كلمتين أو ثلاث كلمات من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 3, mode: 'far' }, true)], { vis: 'write', book: true });
+
+/* ---------- لغتي: الصف الثاني (ملف: خطط لغتي ثاني — 6 خطط) ---------- */
+S('g2L01', 2, 'L', 'قراءة نص مشكول عدد كلماته ( 50 ) كلمة', [
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 25 ) كلمة من الكتاب المقرر مكتوباً على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 25 }, true),
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 25 ) كلمة من الكتاب المقرر مكتوباً على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 25 }, true)], { vis: 'read', book: true });
+S('g2L02', 2, 'L', 'اكتشاف دلالة الكلمات الجديدة من الكتاب المقرر ( الترادف - التضاد )', [
+  O('أن تكتشف الطالبة دلالة الكلمات الجديدة من الكتاب المقرر من خلال الترادف بالإجابة على ( 5 ) أسئلة مكتوبة على ورقة بنسبة لا تقل عن 80%', 80, 'synant', { k: 'syn' }),
+  O('أن تكتشف الطالبة دلالة الكلمات الجديدة من الكتاب المقرر من خلال التضاد بالإجابة على ( 5 ) أسئلة مكتوبة على ورقة بنسبة لا تقل عن 80%', 80, 'synant', { k: 'ant' })], { vis: 'synant', book: true });
+S('g2L03', 2, 'L', 'نسخ نص قصير مشكول في حدود سطرين أو ثلاثة أسطر', [
+  O('أن تنسخ الطالبة نصاً قصيراً في حدود سطرين مشكولين من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 12, mode: 'copy' }, true),
+  O('أن تنسخ الطالبة نصاً قصيراً في حدود ثلاثة أسطر مشكولة من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 18, mode: 'copy' }, true)], { vis: 'write', book: true });
+S('g2L04', 2, 'L', 'كتابة نص قصير في حدود ( 15 ) كلمة من الذاكرة البعيدة', [
+  O('أن تكتب الطالبة نصاً قصيراً في حدود ( 5 ) كلمة من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 5, mode: 'far' }, true),
+  O('أن تكتب الطالبة نصاً قصيراً في حدود ( 5 ) كلمة من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 5, mode: 'far' }, true),
+  O('أن تكتب الطالبة نصاً قصيراً في حدود ( 5 ) كلمة من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 5, mode: 'far' }, true)], { vis: 'write', book: true });
+S('g2L05', 2, 'L', 'ترتيب كلمات لبناء جملة مفيدة', [
+  O('أن ترتب الطالبة ( 3 ) كلمات من الكتاب المقرر لبناء جملة مفيدة على ورقة بنسبة لا تقل عن 80%', 80, 'orderWords', { n: 3 }),
+  O('أن ترتب الطالبة ( 4 ) كلمات من الكتاب المقرر لبناء جملة مفيدة على ورقة بنسبة لا تقل عن 80%', 80, 'orderWords', { n: 4 }),
+  O('أن ترتب الطالبة ( 5 ) كلمات من الكتاب المقرر لبناء جملة مفيدة على ورقة بنسبة لا تقل عن 80%', 80, 'orderWords', { n: 5 })], { vis: 'order', book: true });
+S('g2L06', 2, 'L', 'استنتاج المعنى العام لما تقرأ من الكتاب المقرر', [
+  O('أن تستنتج الطالبة المعنى العام لما تقرأ من الكتاب المقرر من خلال الإجابة على ( 10 ) أسئلة تتعلق بالنص المقروء مكتوبة على ورقة بنسبة لا تقل عن 80%', 80, 'comprehend', { n: 10 })], { vis: 'read', book: true });
+
+/* ---------- لغتي: الصف الثالث (ملف: خطة لغتي ثالث — 5 خطط) ---------- */
+S('g3L01', 3, 'L', 'رسم الكلمات المهموزة في أولها ووسطها وآخرها', [
+  O('أن ترسم الطالبة كلمات مهموزة في ( أولها ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'hamza', { pos: 'first' }, true),
+  O('أن ترسم الطالبة كلمات مهموزة في ( وسطها ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'hamza', { pos: 'mid' }, true),
+  O('أن ترسم الطالبة كلمات مهموزة في ( آخرها ) من الكتاب المقرر على ورقة بنسبة لا تقل عن 80%', 80, 'hamza', { pos: 'last' }, true)], { vis: 'hamza', book: true });
+S('g3L02', 3, 'L', 'قراءة نص مشكول عدد كلماته ( 120 ) كلمة مع مراعاة صحة الوقف وسلامة الوصل', [
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 60 ) كلمة من الكتاب المقرر مع مراعاة صحة الوقف وسلامة الوصل مكتوب على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 60 }, true),
+  O('أن تقرأ الطالبة نصاً مشكولاً عدد كلماته ( 60 ) كلمة من الكتاب المقرر مع مراعاة صحة الوقف وسلامة الوصل مكتوب على ورقة بنسبة لا تقل عن 80%', 80, 'readText', { n: 60 }, true)], { vis: 'read', book: true });
+S('g3L03', 3, 'L', 'كتابة نص قصير في حدود ( 25 ) كلمة من الذاكرة البعيدة', [
+  O('أن تكتب الطالبة من ( 10 ) كلمات من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 10, mode: 'far' }, true),
+  O('أن تكتب الطالبة من ( 15 ) كلمات من الكتاب المقرر من الذاكرة البعيدة على ورقة بنسبة لا تقل عن 80%', 80, 'copyText', { n: 15, mode: 'far' }, true)], { vis: 'write', book: true });
+S('g3L04', 3, 'L', 'ترتيب جمل لبناء نص مترابط', [
+  O('أن ترتب الطالبة ( 3 ) جمل من الكتاب المقرر لبناء نص مترابط على ورقة بنسبة لا تقل عن 80%', 80, 'orderSent', { n: 3 }),
+  O('أن ترتب الطالبة ( 4 ) جمل من الكتاب المقرر لبناء نص مترابط على ورقة بنسبة لا تقل عن 80%', 80, 'orderSent', { n: 4 }),
+  O('أن ترتب الطالبة ( 5 ) جمل من الكتاب المقرر لبناء نص مترابط على ورقة بنسبة لا تقل عن 80%', 80, 'orderSent', { n: 5 })], { vis: 'order', book: true });
+S('g3L05', 3, 'L', 'عرض أفكار النص الذي استمعت إليه من الكتاب المقرر', [
+  O('أن تعرض الطالبة أفكار النص الذي استمعت إليه من الكتاب المقرر من خلال الإجابة على ( 5 ) أسئلة حول الأحداث والشخصيات التي سمعتها في النص المكتوب على ورقة بنسبة لا تقل عن 80%', 80, 'listen', { n: 5 })], { vis: 'listen', book: true });
+
+/* ---------- الرياضيات: الصف الأول (ملف: خطط رياضيات اول — 12 خطة) ---------- */
+S('g1M01', 1, 'M', 'قراءة الأعداد ضمن العدد ( 20 ) باستعمال أشياء ملموسة ورسوم توضيحية', [
+  O('أن تقرأ الطالبة الأعداد ضمن العدد ( 10 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'countObjs', { max: 10, read: true }),
+  O('أن تقرأ الطالبة الأعداد ضمن العدد ( 20 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'countObjs', { max: 20, read: true }),
+  O('أن تعد الطالبة الأعداد ضمن العدد ( 10 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'countObjs', { max: 10 }),
+  O('أن تعد الطالبة الأعداد ضمن العدد ( 20 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'countObjs', { max: 20 })], { vis: 'count' });
+S('g1M02', 1, 'M', 'كتابة الأعداد ضمن العدد ( 20 ) باستعمال أشياء ملموسة ورسوم توضيحية', [
+  O('أن تكتب الطالبة الأعداد ضمن العدد ( 10 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تملى عليها في ورقة', 100, 'writeNum', { max: 10 }),
+  O('أن تكتب الطالبة الأعداد ضمن العدد ( 20 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تملى عليها في ورقة', 100, 'writeNum', { max: 20 })], { vis: 'count' });
+S('g1M03', 1, 'M', 'تمييز الأعداد ضمن العدد ( 20 ) باستعمال أشياء ملموسة ورسوم توضيحية', [
+  O('أن تميز الطالبة الأعداد ضمن العدد ( 10 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'distinguish', { max: 10 }),
+  O('أن تميز الطالبة الأعداد ضمن العدد ( 20 ) وذلك باستعمال أشياء ملموسة ورسوم توضيحية بنسبة إتقان 100% تعطى لها في ورقة', 100, 'distinguish', { max: 20 })], { vis: 'count' });
+S('g1M04', 1, 'M', 'مقارنة الأعداد ضمن العدد ( 20 ) بتحديد العدد ( أكثر من , أقل من , يساوي )', [
+  O('أن تقارن الطالبة الأعداد ضمن العدد ( 10 ) وذلك بتحديد العدد ( أكثر من , أقل من , يساوي ) لـ ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'compare', { lo: 0, hi: 10, words: true }),
+  O('أن تقارن الطالبة الأعداد ضمن العدد ( 20 ) وذلك بتحديد العدد ( أكثر من , أقل من , يساوي ) لـ ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'compare', { lo: 0, hi: 20, words: true })], { vis: 'compare' });
+S('g1M05', 1, 'M', 'ترتيب الأعداد ضمن العدد ( 20 ) باستعمال خط الأعداد', [
+  O('أن ترتب الطالبة الأعداد ضمن العدد ( 10 ) وذلك باستعمال خط الأعداد لـ ( 8 من 10 ) أعداد تعطى لها في ورقة', 80, 'orderNums', { lo: 0, hi: 10, line: true }),
+  O('أن ترتب الطالبة الأعداد ضمن العدد ( 20 ) وذلك باستعمال خط الأعداد لـ ( 8 من 10 ) أعداد تعطى لها في ورقة', 80, 'orderNums', { lo: 0, hi: 20, line: true })], { vis: 'numline' });
+S('g1M06', 1, 'M', 'عد الأعداد من ( 1 إلى 100 ) بالترتيب على لوحة المئة', [
+  O('أن تعد الطالبة الأعداد من ( 1 إلى 50 ) بالترتيب على لوحة المئة بنسبة إتقان 100% تعطى لها في ورقة', 100, 'hundred', { lo: 1, hi: 50 }),
+  O('أن تعد الطالبة الأعداد من ( 51 إلى 100 ) بالترتيب على لوحة المئة بنسبة إتقان 100% تعطى لها في ورقة', 100, 'hundred', { lo: 51, hi: 100 })], { vis: 'hundred' });
+S('g1M07', 1, 'M', 'قراءة الأعداد حتى العدد ( 100 ) بالترتيب على لوحة المئة بطرق مختلفة', [
+  O('أن تقرأ الطالبة الأعداد حتى العدد ( 50 ) بالترتيب على لوحة المئة بطرق مختلفة وبنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 1, hi: 50 }),
+  O('أن تقرأ الطالبة الأعداد حتى العدد ( 100 ) بالترتيب على لوحة المئة بطرق مختلفة وبنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 51, hi: 100 })], { vis: 'hundred' });
+S('g1M08', 1, 'M', 'كتابة الأعداد ضمن العدد ( 100 ) بالترتيب بطرق مختلفة ( القياسية - التحليلية )', [
+  O('أن تكتب الطالبة الأعداد ( من 1 – 50 ) بالترتيب بطرق مختلفة ( القياسية - التحليلية ) وبنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 1, hi: 50, f: ['std', 'ana'] }),
+  O('أن تكتب الطالبة الأعداد ( من 51 – 100 ) بالترتيب بطرق مختلفة ( القياسية - التحليلية ) وبنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 51, hi: 100, f: ['std', 'ana'] })], { vis: 'place' });
+S('g1M09', 1, 'M', 'جمع عددين ضمن العدد ( 12 ) أفقياً ورأسياً', [
+  O('أن تجمع الطالبة عددين ضمن العدد ( 12 ) أفقياً وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', max: 12, o: 'h' }),
+  O('أن تجمع الطالبة عددين ضمن العدد ( 12 ) رأسياً وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', max: 12, o: 'v' })], { vis: 'addobjs' });
+S('g1M10', 1, 'M', 'طرح عددين ضمن العدد ( 12 ) أفقياً ورأسياً', [
+  O('أن تطرح الطالبة عددين ضمن العدد ( 12 ) أفقياً وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', max: 12, o: 'h' }),
+  O('أن تطرح الطالبة عددين ضمن العدد ( 12 ) رأسياً وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', max: 12, o: 'v' })], { vis: 'addobjs' });
+S('g1M11', 1, 'M', 'جمع الأعداد إلى الصفر', [
+  O('أن تكتب الطالبة ناتج جمع أعداد إلى الصفر وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', max: 12, o: 'h', zero: 'add0' })], { vis: 'addobjs' });
+S('g1M12', 1, 'M', 'طرح الأعداد من الصفر ومن الكل', [
+  O('أن تطرح الطالبة الأعداد إلى الصفر وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', max: 12, o: 'h', zero: 'sub0' }),
+  O('أن تطرح الطالبة الأعداد إلى الكل وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', max: 12, o: 'h', zero: 'suball' })], { vis: 'addobjs' });
+
+/* ---------- الرياضيات: الصف الثاني (ملف: خطط رياضيات ثاني — 8 خطط) ---------- */
+S('g2M01', 2, 'M', 'تحديد القيمة المنزلية للرقم في الأعداد ضمن العدد ( 1000 )', [
+  O('أن تحدد الطالبة القيمة المنزلية للرقم في الأعداد ضمن العدد ( 100 ) وذلك بنسبة 80% تعطى لها على ورقة', 80, 'place', { digits: 2 }),
+  O('أن تحدد الطالبة القيمة المنزلية للرقم في الأعداد ضمن العدد ( 1000 ) وذلك بنسبة 80% تعطى لها على ورقة', 80, 'place', { digits: 3 })], { vis: 'place' });
+S('g2M02', 2, 'M', 'قراءة الأعداد ضمن العدد ( 1000 )', [
+  O('أن تقرأ الطالبة الأعداد ضمن العدد ( 100 ) بنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 1, hi: 100 }),
+  O('أن تقرأ الطالبة الأعداد ضمن العدد ( 1000 ) بنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 101, hi: 1000 })], { vis: 'place' });
+S('g2M03', 2, 'M', 'كتابة الأعداد ضمن العدد ( 1000 ) بطرق مختلفة ( التحليلية - القياسية - اللفظية )', [
+  O('أن تكتب الطالبة الأعداد ضمن العدد ( 100 ) بطرق مختلفة ( التحليلية-القياسية-اللفظية ) بنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 1, hi: 100, f: ['std', 'ana', 'verb'] }),
+  O('أن تكتب الطالبة الأعداد ضمن العدد ( 1000 ) بطرق مختلفة ( التحليلية-القياسية-اللفظية ) بنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 101, hi: 1000, f: ['std', 'ana', 'verb'] })], { vis: 'place' });
+S('g2M04', 2, 'M', 'ترتيب الأعداد ضمن العدد ( 1000 )', [
+  O('أن ترتب الطالبة الأعداد ضمن العدد ( 100 ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'orderNums', { lo: 0, hi: 100, cnt: 4 }),
+  O('أن ترتب الطالبة الأعداد ضمن العدد ( 1000 ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'orderNums', { lo: 100, hi: 1000, cnt: 4 })], { vis: 'numline' });
+S('g2M05', 2, 'M', 'مقارنة عددين ضمن العدد ( 1000 ) باستعمال الإشارات ( < , > , = )', [
+  O('أن تقارن الطالبة بين عددين ضمن العدد ( 100 ) باستعمال الإشارات ( < , > , = ) وبنسبة لاتقل عن 80% تعطى لها في ورقة', 80, 'compare', { lo: 0, hi: 100 }),
+  O('أن تقارن الطالبة بين عددين ضمن العدد ( 1000 ) باستعمال الإشارات ( < , > , = ) وبنسبة لاتقل عن 80% تعطى لها في ورقة', 80, 'compare', { lo: 100, hi: 1000 })], { vis: 'compare' });
+S('g2M06', 2, 'M', 'جمع عددين وثلاثة أعداد بدون إعادة تجميع وبإعادة تجميع', [
+  O('أن تجمع الطالبة عددين مكونة من رقمين بدون تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 2, k: 2, rg: false }),
+  O('أن تجمع الطالبة ثلاثة أعداد مكونة من ثلاثة أرقام بدون تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 3, k: 3, rg: false }),
+  O('أن تجمع الطالبة عددين مكونة من رقمين بإعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 2, k: 2, rg: true }),
+  O('أن تجمع الطالبة ثلاثة أعداد مكونة من ثلاثة أرقام بإعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 3, k: 3, rg: true })], { vis: 'addv', note: 'نص الهدف عن "ثلاثة أعداد" في الملف يحتاج تأكيد المعلمة (هل لكل عدد ثلاثة أرقام؟) — نُفِّذ كما هو مكتوب.' });
+S('g2M07', 2, 'M', 'طرح عددين بدون إعادة تجميع وبإعادة تجميع', [
+  O('أن تطرح الطالبة عددين من رقمين بدون إعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 2, k: 2, rg: false }),
+  O('أن تطرح الطالبة عددين من ثلاثة أرقام بدون إعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 3, k: 2, rg: false }),
+  O('أن تطرح الطالبة عددين من رقمين بإعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 2, k: 2, rg: true }),
+  O('أن تطرح الطالبة عددين من ثلاثة أرقام بإعادة تجميع وذلك بحل ( 8 من 10 ) مسائل تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 3, k: 2, rg: true })], { vis: 'addv' });
+S('g2M08', 2, 'M', 'تمييز ووصف الأشكال الهندسية المستوية', [
+  O('أن تميز الطالبة الأشكال الهندسية المستوية ( المربع , المستطيل , المثلث , الدائرة , شبه المنحرف , السداسي ) بنسبة لا تقل عن 80% ترسم لها صورة', 80, 'shapes', { k: 'name' }),
+  O('أن تصف الطالبة الأشكال الهندسية المستوية ( المربع , المستطيل , المثلث , الدائرة , شبه المنحرف , السداسي ) بحسب عدد أضلاعها بنسبة لا تقل عن 80% ترسم لها صورة', 80, 'shapes', { k: 'sides' }),
+  O('أن تصف الطالبة الأشكال الهندسية المستوية ( المربع , المستطيل , المثلث , الدائرة , شبه المنحرف , السداسي ) بحسب عدد رؤوسها بنسبة لا تقل عن 80% ترسم لها صورة', 80, 'shapes', { k: 'verts' })], { vis: 'shapes' });
+
+/* ---------- الرياضيات: الصف الثالث (ملف: خطط رياضيات3 — 12 خطة) ---------- */
+S('g3M01', 3, 'M', 'تحديد القيمة المنزلية للرقم في الأعداد ضمن الألوف وعشرات الألوف', [
+  O('أن تحدد الطالبة القيمة المنزلية للرقم في الأعداد ضمن الألوف بنسبة لا تقل عن 80% تعطى لها على ورقة', 80, 'place', { digits: 4 }),
+  O('أن تحدد الطالبة القيمة المنزلية للرقم في الأعداد ضمن عشرات الألوف بنسبة لا تقل عن 80% تعطى لها على ورقة', 80, 'place', { digits: 5 })], { vis: 'place' });
+S('g3M02', 3, 'M', 'قراءة الأعداد ضمن الألوف وعشرات الألوف', [
+  O('أن تقرأ الطالبة الأعداد ضمن الألوف بنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 1000, hi: 9999 }),
+  O('أن تقرأ الطالبة الأعداد ضمن عشرات الألوف بنسبة إتقان 100% تعطى لها في ورقة', 100, 'readWords', { lo: 10000, hi: 99999 })], { vis: 'place' });
+S('g3M03', 3, 'M', 'كتابة الأعداد ضمن الألوف وعشرات الألوف بطرق مختلفة', [
+  O('أن تكتب الطالبة الأعداد ضمن الألوف بطرق مختلفة ( التحليلية – القياسية – اللفظية ) بنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 1000, hi: 9999, f: ['std', 'ana', 'verb'] }),
+  O('أن تكتب الطالبة الأعداد ضمن عشرات الألوف بطرق مختلفة ( التحليلية – القياسية – اللفظية ) بنسبة إتقان 100% تملى عليها في ورقة', 100, 'forms', { lo: 10000, hi: 99999, f: ['std', 'ana', 'verb'] })], { vis: 'place' });
+S('g3M04', 3, 'M', 'مقارنة عددين ضمن الألوف وعشرات الألوف باستعمال الإشارات ( < , > , = )', [
+  O('أن تقارن الطالبة بين عددين ضمن الألوف باستعمال الإشارات ( < , > , = ) وبنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'compare', { lo: 1000, hi: 9999 }),
+  O('أن تقارن الطالبة بين عددين ضمن عشرات الألوف باستعمال الإشارات ( < , > , = ) وبنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'compare', { lo: 10000, hi: 99999 })], { vis: 'compare' });
+S('g3M05', 3, 'M', 'ترتيب الأعداد ضمن الألوف وعشرات الألوف', [
+  O('أن ترتب الطالبة الأعداد ضمن الألوف بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'orderNums', { lo: 1000, hi: 9999, cnt: 4 }),
+  O('أن ترتب الطالبة الأعداد ضمن عشرات الألوف بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'orderNums', { lo: 10000, hi: 99999, cnt: 4 })], { vis: 'numline' });
+S('g3M06', 3, 'M', 'تقريب الأعداد إلى أقرب ( عشرة , مئة , ألف )', [
+  O('أن تقرب الطالبة الأعداد إلى أقرب ( عشرة ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'round', { to: 10 }),
+  O('أن تقرب الطالبة الأعداد إلى أقرب ( مئة ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'round', { to: 100 }),
+  O('أن تقرب الطالبة الأعداد إلى أقرب ( ألف ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'round', { to: 1000 })], { vis: 'round' });
+S('g3M07', 3, 'M', 'جمع عددين كل منهما من ثلاثة أرقام', [
+  O('أن تجمع الطالبة عددين كل منهما من ثلاثة أرقام بدون إعادة تجميع وذلك بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 3, k: 2, rg: false }),
+  O('أن تجمع الطالبة عددين كل منهما من ثلاثة أرقام بإعادة تجميع وذلك بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'addsub', { op: '+', d: 3, k: 2, rg: true })], { vis: 'addv' });
+S('g3M08', 3, 'M', 'طرح عددين كل منهما من ثلاثة أرقام', [
+  O('أن تطرح الطالبة عددين كل منهما من ثلاثة أرقام بدون إعادة تجميع وذلك بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 3, k: 2, rg: false }),
+  O('أن تطرح الطالبة عددين كل منهما من ثلاثة أرقام بإعادة تجميع وذلك بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'addsub', { op: '-', d: 3, k: 2, rg: true })], { vis: 'addv' });
+S('g3M09', 3, 'M', 'حل مسائل الضرب في الأعداد ( 2 إلى 10 )', [
+  O('أن تحل الطالبة مسائل الضرب في الأعداد ( 2 , 5 , 10 ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'mul', { set: [2, 5, 10] }),
+  O('أن تحل الطالبة مسائل الضرب في الأعداد ( 3 , 4 , 6 ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'mul', { set: [3, 4, 6] }),
+  O('أن تحل الطالبة مسائل الضرب في الأعداد ( 7 , 8 , 9 ) بنسبة لا تقل عن 80% تعطى لها في ورقة', 80, 'mul', { set: [7, 8, 9] })], { vis: 'mul' });
+S('g3M10', 3, 'M', 'حل مسائل القسمة على الأعداد ( 2 إلى 8 )', [
+  O('أن تحل الطالبة مسائل القسمة على الأعداد ( 2 , 5 ) بنسبة لا تقل عن 80% تعطى لها على ورقة', 80, 'div', { set: [2, 5] }),
+  O('أن تحل الطالبة مسائل القسمة على الأعداد ( 3 , 4 , 6 ) بنسبة لا تقل عن 80% تعطى لها على ورقة', 80, 'div', { set: [3, 4, 6] }),
+  O('أن تحل الطالبة مسائل القسمة على الأعداد ( 7 , 8 ) بنسبة لا تقل عن 80% تعطى لها على ورقة', 80, 'div', { set: [7, 8] })], { vis: 'mul' });
+S('g3M11', 3, 'M', 'قراءة الكسور ( كجزء من الكل - كجزء من مجموعة )', [
+  O('أن تقرأ الطالبة الكسور ( كجزء من الكل ) بنسبة ( 8 من 10 ) تعطى لها في ورقة', 80, 'fracRead', { k: 'whole' }),
+  O('أن تقرأ الطالبة الكسور ( كجزء من مجموعة ) بنسبة ( 8 من 10 ) تعطى لها في ورقة', 80, 'fracRead', { k: 'set' })], { vis: 'fraction' });
+S('g3M12', 3, 'M', 'كتابة الكسور ( كجزء من الكل - كجزء من مجموعة )', [
+  O('أن تكتب الطالبة الكسور ( كجزء من الكل ) بنسبة ( 8 من 10 ) تملى عليها في ورقة', 80, 'fracWrite', { k: 'whole' }),
+  O('أن تكتب الطالبة الكسور ( كجزء من مجموعة ) بنسبة ( 8 من 10 ) تملى عليها في ورقة', 80, 'fracWrite', { k: 'set' })], { vis: 'fraction' });
+
+/* ---------- بنوك الكلمات (محتوى بديل عام — يُستبدل بمفردات الكتاب المقرر من لوحة المعلم) ---------- */
+const BANK = {
+  letterEx: { 'م':['مَوْز','🍌'],'ب':['بَطَّة','🦆'],'د':['دُبّ','🐻'],'ل':['لَيْمُون','🍋'],'ن':['نَحْلَة','🐝'],'ر':['رَجُل','👨'],'ص':['صَقْر','🦅'],'ف':['فِيل','🐘'],'س':['سَمَكَة','🐟'],'ق':['قِطَّة','🐱'],'ت':['تُفَّاحَة','🍎'],'ح':['حِصَان','🐴'],'أ':['أَسَد','🦁'],'ط':['طَائِرَة','✈️'],'ز':['زَهْرَة','🌸'],'و':['وَرْدَة','🌹'],'ج':['جَمَل','🐪'],'ش':['شَمْس','☀️'],'ض':['ضِفْدَع','🐸'],'ع':['عُصْفُور','🐦'],'ك':['كَلْب','🐶'],'خ':['خَرُوف','🐑'],'ي':['يَد','✋'],'ذ':['ذُرَة','🌽'],'هـ':['هِلَال','🌙'],'ث':['ثَعْلَب','🦊'],'غ':['غَيْمَة','☁️'],'ظ':['ظَرْف','✉️'] },
+  letterName: { 'م':'ميم','ب':'باء','د':'دال','ل':'لام','ن':'نون','ر':'راء','ص':'صاد','ف':'فاء','س':'سين','ق':'قاف','ت':'تاء','ح':'حاء','أ':'ألف','ط':'طاء','ز':'زاي','و':'واو','ج':'جيم','ش':'شين','ض':'ضاد','ع':'عين','ك':'كاف','خ':'خاء','ي':'ياء','ذ':'ذال','هـ':'هاء','ث':'ثاء','غ':'غين','ظ':'ظاء' },
+  vowel: {
+    fa: { short: ['جَمَل','قَلَم','شَجَر','قَمَر','سَمَك','وَرَق'], long: ['بَاب','نَار','دَار','سَاعَة','نَافِذَة','مَاء'] },
+    da: { short: ['دُبّ','كُرَة','بُرْج','قُفْل','سُكَّر','شُبَّاك'], long: ['نُور','بُوم','سُور','ثُوم','فُول','جُوع'] },
+    ki: { short: ['حِبْر','قِطَّة','سِنّ','فِضَّة','فِكْرَة','شِبْر'], long: ['فِيل','تِين','كِيس','دِيك','طِين','نَخِيل'] }
+  },
+  tanBase: ['كِتَاب','وَلَد','قَلَم','بَيْت','بَاب','شَجَرَة','مَدْرَسَة','طَائِر','جَمَل','حَدِيقَة'],
+  sun: ['الشَّمْس','النَّجْم','الرَّجُل','السَّمَك','الدَّار','التُّفَّاح','الثَّوْب','الطَّائِر','الزَّهْرَة','الذِّئْب'],
+  moon: ['الْقَمَر','الْبَاب','الْجَمَل','الْكِتَاب','الْوَلَد','الْعَيْن','الْفِيل','الْحِصَان','الْخُبْز','الْمَاء','الْيَد','الْهِلَال'],
+  shaddaYes: ['جَدَّة','بَطَّة','قِطَّة','كُرَّاسَة','مُعَلِّم','سَيَّارَة','طَبَّاخ','قُبَّعَة'],
+  shaddaNo: ['قَلَم','بَاب','جَمَل','كِتَاب','شَمْس','وَلَد','نَهْر','بَيْت'],
+  taaTie: ['مَدْرَسَة','شَجَرَة','حَقِيبَة','سَيَّارَة','كُرَة','وَرْدَة','مِسْطَرَة'],
+  taaOpen: ['بَيْت','صَوْت','وَقْت','زَيْت','بِنْت','أُخْت'],
+  haa: ['وَجْه','شَبِيه','نَزِيه','فَقِيه','سَفِيه','مُوَجِّه'],
+  analysisSent: ['ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ','فَتَحَ عَلِيٌّ الْبَابَ','الْقِطَّةُ تَشْرَبُ اللَّبَنَ','يَلْعَبُ الْأَطْفَالُ فِي الْحَدِيقَةِ','أُحِبُّ وَطَنِي'],
+  syl: { 'مَدْرَسَة':['مَدْ','رَ','سَة'],'كِتَاب':['كِ','تَاب'],'قَلَم':['قَ','لَم'],'جَمَل':['جَ','مَل'],'شَجَرَة':['شَ','جَ','رَة'],'سَمَكَة':['سَ','مَ','كَة'],'حَقِيبَة':['حَ','قِي','بَة'],'تُفَّاحَة':['تُفْ','فَا','حَة'] },
+  sounds: { 'بَاب':['ب','ا','ب'],'مَدْ':['م','د'],'نُور':['ن','و','ر'],'فِيل':['ف','ي','ل'],'دَار':['د','ا','ر'],'تِين':['ت','ي','ن'],'قَلَم':['ق','ل','م'] },
+  sentences: ['ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ','فَتَحَ عَلِيٌّ الْبَابَ','الْقِطَّةُ تَشْرَبُ اللَّبَنَ','يَلْعَبُ الْأَطْفَالُ فِي الْحَدِيقَةِ','تَقْرَأُ سَارَةُ الْقِصَّةَ','يَسْقِي الْأَبُ الشَّجَرَةَ الْكَبِيرَةَ','تُحِبُّ لَيْلَى أُمَّهَا كَثِيرًا','يَرْكَبُ الطُّلَّابُ الْحَافِلَةَ الصَّفْرَاءَ'],
+  stories: [
+    ['ذَهَبَتْ سَارَةُ مَعَ أُمِّهَا إِلَى الْحَدِيقَةِ.','رَأَتْ سَارَةُ فَرَاشَةً جَمِيلَةً تَطِيرُ بَيْنَ الزُّهُورِ.','رَكَضَتْ سَارَةُ خَلْفَ الْفَرَاشَةِ وَهِيَ تَضْحَكُ.','ثُمَّ جَلَسَتْ تَحْتَ الشَّجَرَةِ.','وَشَرِبَتِ الْعَصِيرَ.'],
+    ['وَجَدَ خَالِدٌ قِطَّةً صَغِيرَةً عِنْدَ بَابِ الْبَيْتِ.','كَانَتِ الْقِطَّةُ جَائِعَةً.','أَعْطَاهَا خَالِدٌ الْحَلِيبَ فَفَرِحَتْ.','قَالَتْ أُمُّهُ: الرِّفْقُ بِالْحَيَوَانِ عَمَلٌ جَمِيلٌ.','شَكَرَ خَالِدٌ أُمَّهُ عَلَى نَصِيحَتِهَا.']
+  ],
+  qa: [
+    [['مَنْ ذَهَبَ إِلَى الْحَدِيقَةِ؟','سَارَةُ',['أَحْمَدُ','الْمُعَلِّمَةُ']],['مَعَ مَنْ ذَهَبَتْ سَارَةُ؟','مَعَ أُمِّهَا',['مَعَ أَبِيهَا','مَعَ صَدِيقَتِهَا']],['مَاذَا رَأَتْ سَارَةُ؟','فَرَاشَةً',['طَائِرًا','قِطَّةً']],['أَيْنَ جَلَسَتْ سَارَةُ؟','تَحْتَ الشَّجَرَةِ',['عَلَى الْكُرْسِيِّ','فِي الْبَيْتِ']],['مَاذَا شَرِبَتْ سَارَةُ؟','الْعَصِيرَ',['الْحَلِيبَ','الْمَاءَ']]],
+    [['مَاذَا وَجَدَ خَالِدٌ؟','قِطَّةً',['كَلْبًا','عُصْفُورًا']],['أَيْنَ وَجَدَ خَالِدٌ الْقِطَّةَ؟','عِنْدَ بَابِ الْبَيْتِ',['فِي الْحَدِيقَةِ','فِي الْمَدْرَسَةِ']],['لِمَاذَا أَعْطَاهَا الْحَلِيبَ؟','لِأَنَّهَا جَائِعَةٌ',['لِأَنَّهَا نَائِمَةٌ','لِأَنَّهَا تَلْعَبُ']],['مَنْ قَالَ: الرِّفْقُ بِالْحَيَوَانِ عَمَلٌ جَمِيلٌ؟','أُمُّ خَالِدٍ',['خَالِدٌ','الْمُعَلِّمُ']],['مَا الْفِكْرَةُ الْعَامَّةُ لِلنَّصِّ؟','الرِّفْقُ بِالْحَيَوَانِ',['اللَّعِبُ فِي الْحَدِيقَةِ','شُرْبُ الْحَلِيبِ']]]
+  ],
+  syn: [['كَبِير','ضَخْم'],['بَيْت','مَنْزِل'],['أَسَد','لَيْث'],['طَرِيق','دَرْب'],['سَعِيد','فَرِح'],['جَمِيل','حَسَن'],['قَمَر','بَدْر'],['سَرِيع','عَاجِل']],
+  ant: [['كَبِير','صَغِير'],['طَوِيل','قَصِير'],['سَرِيع','بَطِيء'],['حَارّ','بَارِد'],['نَظِيف','وَسِخ'],['فَرَح','حُزْن'],['لَيْل','نَهَار'],['قَوِيّ','ضَعِيف'],['جَدِيد','قَدِيم'],['بَعِيد','قَرِيب']],
+  hamza: { first: ['أَسَد','أَرْنَب','أُذُن','إِبْرَة','أَخ','أُمّ'], mid: ['رَأْس','بِئْر','سُؤَال','فَأْر','مَسْؤُول','قَارِئ'], last: ['مَاء','سَمَاء','دُعَاء','شَيْء','جُزْء','ضِيَاء'] },
+  texts: [
+    'فِي الصَّبَاحِ ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ مَعَ أَخِيهِ سَعِيدٍ',
+    'تُحِبُّ لَيْلَى أُمَّهَا كَثِيرًا وَتُسَاعِدُهَا فِي تَرْتِيبِ الْبَيْتِ',
+    'فِي يَوْمٍ جَمِيلٍ خَرَجَتِ الْأُسْرَةُ إِلَى الْحَدِيقَةِ الْكَبِيرَةِ. لَعِبَ الْأَطْفَالُ بِالْكُرَةِ، وَجَلَسَ الْأَبُ وَالْأُمُّ تَحْتَ شَجَرَةٍ عَالِيَةٍ يَشْرَبَانِ الشَّايَ. ثُمَّ عَادُوا إِلَى الْبَيْتِ سُعَدَاءَ',
+    'ذَهَبَتْ سَارَةُ مَعَ أُمِّهَا إِلَى الْحَدِيقَةِ. رَأَتْ سَارَةُ فَرَاشَةً جَمِيلَةً تَطِيرُ بَيْنَ الزُّهُورِ. رَكَضَتْ سَارَةُ خَلْفَ الْفَرَاشَةِ وَهِيَ تَضْحَكُ. ثُمَّ جَلَسَتْ تَحْتَ الشَّجَرَةِ. وَجَدَ خَالِدٌ قِطَّةً صَغِيرَةً عِنْدَ بَابِ الْبَيْتِ. كَانَتِ الْقِطَّةُ جَائِعَةً. أَعْطَاهَا خَالِدٌ الْحَلِيبَ فَفَرِحَتْ. قَالَتْ أُمُّهُ: الرِّفْقُ بِالْحَيَوَانِ عَمَلٌ جَمِيلٌ'
+  ]
+};
+/* ما لم يمكن قراءته أو يحتاج تأكيدًا من ملفات الخطط */
+const UNREAD_NOTES = [
+  'نص الاستخراج الآلي للملفات مشوَّه في أغلب الصفحات؛ لذلك قُرئت كل الصفحات بصريًا من صور الصفحات نفسها (61 صفحة) ولم يُخمَّن أي هدف.',
+  'جميع الأهداف التدريبية تتضمّن عبارة «من الكتاب المقرر»: نصوص الكتاب ومفرداته غير موجودة في الملفات، لذا استُخدم محتوى بديل عام قابل للاستبدال من لوحة المعلم (مفردات الكتاب المقرر).',
+  'ملف لغتي للصف الأول لم يُكتب فيه الصف في غلافه؛ أُدرج كصف أول لأن عنوانه «خطط مادة لغتي صف اول».',
+  'خطة «قراءة نص مشكول (20 كلمة)» للصف الأول: الهدفان التدريبيان في الملف مكتوبان كلاهما (10) كلمات — نُفّذا كما هما.',
+  'خطة «كتابة نص قصير (15 كلمة)» للصف الثاني: الأهداف الثلاثة متطابقة النص (5 كلمات لكل هدف) — نُفّذت كما هي.',
+  'الصف الثاني رياضيات، جمع «ثلاثة أعداد مكونة من ثلاثة أرقام»: صياغة الملف غير واضحة تمامًا (قد يكون المقصود ثلاثة أعداد من رقم إلى ثلاثة أرقام) — يرجى مراجعة المعلمة.',
+  'قواعد تقسيم الكلمات إلى مقاطع وأصوات (الصف الأول) لم تُحدَّد في الملفات؛ استُخدمت قاعدة مبسّطة تحتاج اعتماد المعلمة.'
+];
+</script><script>/* ===== أدوات + مولّدات الأسئلة ===== */
+BANK.sentences.push('يَكْتُبُ أَحْمَدُ الدَّرْسَ','يَذْهَبُ مُحَمَّدٌ إِلَى الْمَسْجِدِ صَبَاحًا','تَزْرَعُ الْأُمُّ الْوُرُودَ فِي الْحَدِيقَةِ','يَشْرَبُ الطِّفْلُ الْحَلِيبَ كُلَّ صَبَاحٍ','تَسْقِي سُعَادُ الْأَزْهَارَ فِي الْبُسْتَانِ');
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = a => a[rnd(0, a.length - 1)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i);[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uniq = a => [...new Set(a)];
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/\d/g, d => AR[d]);
+const lv = (i, n) => i < n / 3 ? 1 : i < 2 * n / 3 ? 2 : 3;
+const words = s => s.trim().split(/\s+/).filter(Boolean);
+let CUSTOM = { words: {} };            // يُستبدل من التخزين
+const cu = (key, def) => (CUSTOM.words[key] && CUSTOM.words[key].length ? CUSTOM.words[key] : def);
+
+/* --- أعداد بالكلمات (للعربية الفصحى) --- */
+const ONES = ['صِفْر','وَاحِد','اثْنَان','ثَلَاثَة','أَرْبَعَة','خَمْسَة','سِتَّة','سَبْعَة','ثَمَانِيَة','تِسْعَة','عَشَرَة','أَحَدَ عَشَر','اثْنَا عَشَر','ثَلَاثَةَ عَشَر','أَرْبَعَةَ عَشَر','خَمْسَةَ عَشَر','سِتَّةَ عَشَر','سَبْعَةَ عَشَر','ثَمَانِيَةَ عَشَر','تِسْعَةَ عَشَر'];
+const TENS = ['','','عِشْرُون','ثَلَاثُون','أَرْبَعُون','خَمْسُون','سِتُّون','سَبْعُون','ثَمَانُون','تِسْعُون'];
+const HUND = ['','مِئَة','مِئَتَان','ثَلَاثُمِئَة','أَرْبَعُمِئَة','خَمْسُمِئَة','سِتُّمِئَة','سَبْعُمِئَة','ثَمَانُمِئَة','تِسْعُمِئَة'];
+function w99(n) { if (n < 20) return ONES[n]; const u = n % 10, t = Math.floor(n / 10); return u ? ONES[u] + ' وَ' + TENS[t] : TENS[t]; }
+function w999(n) { const h = Math.floor(n / 100), r = n % 100; if (!h) return w99(r); return HUND[h] + (r ? ' وَ' + w99(r) : ''); }
+function numWords(n) {
+  if (n === 0) return 'صِفْر';
+  const t = Math.floor(n / 1000), r = n % 1000; let s = '';
+  if (t) { s = t === 1 ? 'أَلْف' : t === 2 ? 'أَلْفَان' : t <= 10 ? ONES[t] + ' آلَاف' : w99(t) + ' أَلْفًا'; }
+  if (r) s += (s ? ' وَ' : '') + w999(r);
+  return s;
+}
+const analytic = n => { const s = String(n), L = s.length, parts = []; for (let i = 0; i < L; i++) { const d = +s[i]; if (d) parts.push(toAr(d * Math.pow(10, L - 1 - i))); } return parts.length ? parts.join(' + ') : '٠'; };
+const POS = ['آحاد', 'عشرات', 'مئات', 'آلاف', 'عشرات الآلاف'];
+const DEN1 = ['', '', 'نِصْف', 'ثُلُث', 'رُبُع', 'خُمُس', 'سُدُس', 'سُبُع', 'ثُمُن', 'تُسُع', 'عُشُر'];
+const DEN2 = ['', '', '', 'ثُلُثَان', 'رُبُعَان', 'خُمُسَان', 'سُدُسَان', 'سُبُعَان', 'ثُمُنَان', 'تُسُعَان', 'عُشُرَان'];
+const DENP = ['', '', 'أَنْصَاف', 'أَثْلَاث', 'أَرْبَاع', 'أَخْمَاس', 'أَسْدَاس', 'أَسْبَاع', 'أَثْمَان', 'أَتْسَاع', 'أَعْشَار'];
+const fracWords = (k, n) => k === 1 ? DEN1[n] : k === 2 ? (n === 2 ? 'نِصْفَان' : DEN2[n]) : ONES[k] + ' ' + DENP[n];
+const frac = (k, n) => `<span class="frac"><b>${toAr(k)}</b><i></i><b>${toAr(n)}</b></span>`;
+
+/* --- مساعدات --- */
+const mcq = (prompt, correct, others, o = {}) => {
+  const opts = shuffle([correct, ...uniq(others).filter(x => x !== correct)].slice(0, o.k || 4).map((x, i) => x));
+  if (!opts.includes(correct)) opts[0] = correct;
+  const arr = shuffle(opts);
+  return { type: 'mcq', prompt, say: o.say, big: o.big, ctx: o.ctx, opts: arr.map(x => (typeof x === 'object' ? x : { l: x, s: o.optSay ? o.optSay(x) : undefined })), ans: arr.indexOf(correct), hint: o.hint, key: o.key };
+};
+const near = (n, d, lo = 0, hi = 1e9) => { const s = new Set(); let g = 0; while (s.size < d && g++ < 80) { const x = n + pick([-1, 1, -10, 10, -2, 2, -100, 100, 5, -5]); if (x !== n && x >= lo && x <= hi) s.add(x); } return [...s]; };
+const swapDigits = n => { const s = String(n).split(''); if (s.length < 2) return n; const i = rnd(0, s.length - 2);[s[i], s[i + 1]] = [s[i + 1], s[i]]; return +s.join(''); };
+const objs = ['🍎', '⭐', '🐟', '🚗', '🌸', '⚽', '🍪', '🎈'];
+const group = (n, e) => { let h = ''; for (let i = 0; i < n; i++) h += (i && i % 5 === 0 ? '<br>' : '') + e; return `<div class="objs">${h}</div>`; };
+const ltr = s => `<bdi dir="ltr" class="mx">${s}</bdi>`;
+
+const G = {};
+/* ===== لغتي: حروف ===== */
+const hv = { '\u064E': 'فَتْحَة', '\u064F': 'ضَمَّة', '\u0650': 'كَسْرَة' };
+const base = c => c === 'هـ' ? 'ه' : c;
+const sylShort = (c, v) => (c === 'أ' ? 'أ' : base(c)) + v;
+G.letterRead = (p, n) => {
+  const L = p.letters, out = [], all = LGROUPS.flat();
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n), c = L[i % L.length], bc = base(c), ex = BANK.letterEx[c];
+    if (l === 1) {
+      const q = mcq('اسمع ثم اختر الحرف الصحيح', c, shuffle(L.filter(x => x !== c)).concat(shuffle(all)).slice(0, 3), { say: 'حَرْفُ ' + BANK.letterName[c] + '، كَمَا فِي ' + ex[0], big: true, optSay: x => 'حَرْفُ ' + BANK.letterName[x] });
+      q.note = ex[1] + ' ' + ex[0]; out.push(q);
+    } else if (l === 2) {
+      const v = pick(Object.keys(hv)), correct = sylShort(c, v), other = shuffle(L).map(x => sylShort(x, v)), o2 = Object.keys(hv).filter(x => x !== v).map(x => sylShort(c, x));
+      out.push(mcq('اسمع ثم اختر المقطع الصحيح', correct, [...o2, ...other.filter(x => x !== correct)].slice(0, 3), { say: correct, big: true, optSay: x => x }));
+    } else {
+      const k = pick(['long', 'sukun']);
+      if (k === 'long') { const v = pick([['\u064E' + 'ا', 'ا'], ['\u064F' + 'و', 'و'], ['\u0650' + 'ي', 'ي']]); const mk = (x, vv) => (x === 'أ' ? 'أ' : base(x)) + vv[0]; const correct = mk(c, v); out.push(mcq('اسمع ثم اختر المقطع الطويل الصحيح', correct, [[['\u064E' + 'ا', 'ا'], ['\u064F' + 'و', 'و'], ['\u0650' + 'ي', 'ي']].filter(x => x !== v).map(x => mk(c, x)), shuffle(L).map(x => mk(x, v))].flat().filter(x => x !== correct).slice(0, 3), { say: correct, big: true, optSay: x => x })); }
+      else { const mk = x => 'أَ' + base(x) + '\u0652'; const correct = mk(c); out.push(mcq('اسمع ثم اختر الحرف الساكن الصحيح', correct, shuffle(L.filter(x => x !== c)).concat(shuffle(all)).slice(0, 3).map(mk), { say: correct, big: true, optSay: x => x })); }
+    }
+  }
+  return out;
+};
+G.letterWrite = (p, n) => {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const c = base(p.letters[i % p.letters.length]);
+    if (i < 3) { const f = ['iso', 'ini', 'fin'][i % 3]; const g = f === 'iso' ? c : f === 'ini' ? c + '\u200d' : f === 'mid' ? '\u200d' + c + '\u200d' : '\u200d' + c; out.push({ type: 'trace', glyph: g, prompt: 'تتبّع الحرف: ' + BANK.letterName[p.letters[i % p.letters.length]] + ' — ' + { iso: 'مُنْفَصِل', ini: 'فِي أَوَّلِ الْكَلِمَة', mid: 'فِي وَسَطِ الْكَلِمَة', fin: 'فِي آخِرِ الْكَلِمَة' }[f], say: 'تَتَبَّعِ الْحَرْفَ: ' + BANK.letterName[p.letters[i % p.letters.length]] }); }
+    else out.push({ type: 'write', prompt: 'اسمع واكتب الحرف بأشكاله من الذاكرة (منفصلًا وأول الكلمة ووسطها وآخرها)', say: 'اُكْتُبْ حَرْفَ ' + BANK.letterName[p.letters[i % p.letters.length]] + ' بِأَشْكَالِهِ الْمُخْتَلِفَةِ', reveal: [c, c + '\u200d', '\u200d' + c + '\u200d', '\u200d' + c].join('  '), teach: true });
+  }
+  return out;
+};
+/* ===== لغتي: كلمات ===== */
+const hearPick = (correct, pool, k, extra = {}) => mcq('اسمع ثم اختر الكلمة التي سمعتها', correct, shuffle(pool.filter(x => x !== correct)).slice(0, k - 1), { say: correct, big: true, optSay: x => x, ...extra });
+const classify = (prompt, items, baskets) => ({ type: 'classify', prompt, items: shuffle(items), baskets });
+const bankVowel = v => { const b = BANK.vowel[v]; return { short: cu('vowel:' + v, b.short), long: b.long }; };
+G.vowelRead = (p, n) => {
+  const { short, long } = bankVowel(p.v), all = [...short, ...long], out = [], cust = (CUSTOM.words['vowel:' + p.v] || []).length >= 3;
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n);
+    if (l < 3 || cust) out.push(hearPick(pick(all), all, l === 1 ? 3 : 4));
+    else out.push(classify('ضع كل كلمة في مكانها: حركة قصيرة أو حركة طويلة (مدّ)', [...shuffle(short).slice(0, 2).map(w => ({ w, c: 's' })), ...shuffle(long).slice(0, 2).map(w => ({ w, c: 'l' }))], [{ id: 's', l: 'حركة قصيرة' }, { id: 'l', l: 'حركة طويلة (مدّ)' }]));
+  }
+  return out;
+};
+const tanW = (b, k) => k === 'fath' ? (b.endsWith('ة') ? b + '\u064B' : b + '\u064B' + 'ا') : k === 'damm' ? b + '\u064C' : b + '\u064D';
+const TANL = { fath: 'تنوين فتح', damm: 'تنوين ضم', kasr: 'تنوين كسر' };
+G.tanween = (p, n) => {
+  const bases = cu('tan', BANK.tanBase), out = [];
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n), b = pick(bases);
+    if (l < 3) { const c = tanW(b, p.k); out.push(mcq('اسمع ثم اختر الكلمة التي فيها ' + TANL[p.k], c, ['fath', 'damm', 'kasr'].filter(k => k !== p.k).map(k => tanW(b, k)), { say: c, big: true, optSay: x => x, k: 3 })); }
+    else out.push(classify('ضع كل كلمة تحت نوع التنوين', shuffle(bases).slice(0, 3).map((b, j) => { const k = ['fath', 'damm', 'kasr'][(j + rnd(0, 2)) % 3]; return { w: tanW(b, k), c: k }; }), [{ id: 'fath', l: 'تنوين فتح' }, { id: 'damm', l: 'تنوين ضم' }, { id: 'kasr', l: 'تنوين كسر' }]));
+  }
+  return out;
+};
+G.phen = (p, n) => {
+  const sun = cu('sun', BANK.sun), moon = cu('moon', BANK.moon), yes = cu('shadda', BANK.shaddaYes), no = BANK.shaddaNo, out = [];
+  const set = p.k === 'sun' ? sun : p.k === 'moon' ? moon : yes, other = p.k === 'sun' ? moon : p.k === 'moon' ? sun : no;
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n);
+    if (l < 3) out.push(hearPick(pick(set), [...set, ...other], l === 1 ? 3 : 4));
+    else if (p.k === 'shadda') out.push(classify('ضع كل كلمة: فيها تشديد أو ليس فيها', [...shuffle(yes).slice(0, 2).map(w => ({ w, c: 'y' })), ...shuffle(no).slice(0, 2).map(w => ({ w, c: 'n' }))], [{ id: 'y', l: 'فيها تشديد' }, { id: 'n', l: 'ليس فيها تشديد' }]));
+    else out.push(classify('ضع كل كلمة: ال قمرية أو ال شمسية', [...shuffle(sun).slice(0, 2).map(w => ({ w, c: 's' })), ...shuffle(moon).slice(0, 2).map(w => ({ w, c: 'm' }))], [{ id: 'm', l: 'ال القمرية' }, { id: 's', l: 'ال الشمسية' }]));
+  }
+  return out;
+};
+G.taa = (p, n) => {
+  const tie = cu('taa:tie', BANK.taaTie), open = cu('taa:open', BANK.taaOpen), haa = cu('taa:haa', BANK.haa), out = [];
+  const set = { tie, open, haa }[p.k], other = [...tie, ...open, ...haa].filter(x => !set.includes(x));
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n);
+    if (l < 3) out.push(hearPick(pick(set), [...set, ...other], l === 1 ? 3 : 4));
+    else out.push(classify('ضع كل كلمة تحت ما ينتهي به', [{ w: pick(tie), c: 'tie' }, { w: pick(open), c: 'open' }, { w: pick(haa), c: 'haa' }], [{ id: 'tie', l: 'تاء مربوطة ة' }, { id: 'open', l: 'تاء مفتوحة ت' }, { id: 'haa', l: 'هاء ه' }]));
+  }
+  return out;
+};
+const BANKS = { 'vowel:fa': () => [...BANK.vowel.fa.short, ...BANK.vowel.fa.long], 'vowel:da': () => [...BANK.vowel.da.short, ...BANK.vowel.da.long], 'vowel:ki': () => [...BANK.vowel.ki.short, ...BANK.vowel.ki.long], 'tan:fath': () => BANK.tanBase.map(b => tanW(b, 'fath')), 'tan:damm': () => BANK.tanBase.map(b => tanW(b, 'damm')), 'tan:kasr': () => BANK.tanBase.map(b => tanW(b, 'kasr')), moon: () => BANK.moon, sun: () => BANK.sun, shadda: () => BANK.shaddaYes, 'taa:open': () => BANK.taaOpen, 'taa:tie': () => BANK.taaTie, 'taa:haa': () => BANK.haa };
+G.dictate = (p, n) => { const pool = cu(p.bank, BANKS[p.bank]()); return Array.from({ length: Math.min(n, 5) }, (_, i) => { const w = shuffle(pool)[i % pool.length]; return { type: 'write', prompt: 'اسمع الكلمة ثم اكتبها بخطّك على الورقة أو الشاشة', say: w, reveal: w, teach: true }; }); };
+G.analysis = (p, n) => {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    if (p.k === 'words') { const s = pick(BANK.analysisSent), ws = words(s), c = ws.length;
+      if (i % 2) out.push({ type: 'order', prompt: 'رتّب الكلمات لتكوّن الجملة', say: s, items: shuffle(ws.map((w, j) => ({ k: j, l: w }))), ans: ws.map((_, j) => j), rtl: true });
+      else { const q = mcq('كم كلمة في هذه الجملة؟', 0, [], { say: s, ctx: `<div class="textbox">${s}</div>` }); const opts = shuffle(uniq([c, c + 1, Math.max(1, c - 1)])); q.opts = opts.map(x => ({ l: toAr(x) })); q.ans = opts.indexOf(c); out.push(q); } }
+    else { const dict = p.k === 'syl' ? BANK.syl : BANK.sounds, key = pick(Object.keys(dict)), parts = dict[key];
+      if (i % 2) out.push({ type: 'order', prompt: p.k === 'syl' ? 'رتّب مقاطع الكلمة: ' + key : 'رتّب أصوات المقطع: ' + key, say: key, items: parts.map((w, j) => ({ k: j, l: w })), ans: parts.map((_, j) => j), rtl: true });
+      else { const q = mcq(p.k === 'syl' ? 'كم مقطعًا في الكلمة؟' : 'كم صوتًا في المقطع؟', 0, [], { say: key }); const opts = shuffle(uniq([parts.length, Math.max(1, parts.length - 1), parts.length + 1])); q.opts = opts.map(x => ({ l: toAr(x) })); q.ans = opts.indexOf(parts.length); q.ctx = `<div class="textbox">${key}</div>`; out.push(q); } }
+  }
+  return out;
+};
+G.readText = (p, n) => {
+  const T = cu('texts', BANK.texts).map(t => ({ t, c: words(t).length })).sort((a, b) => Math.abs(a.c - p.n) - Math.abs(b.c - p.n));
+  return [0, 1].map(i => { const x = T[i % T.length]; return { type: 'readtext', prompt: `اقرأ النص بصوت واضح (عدد كلماته ${toAr(x.c)})`, text: x.t, words: x.c, say: x.t, teach: true }; });
+};
+const pickWords = n => { const S = shuffle(cu('sentences', BANK.sentences)); let s = [], c = 0; for (const x of S) { if (c >= n - 1) break; s.push(x); c += words(x).length; } if (n <= 3) { const f = S.filter(x => words(x).length <= 3 && words(x).length >= 2); if (f.length) return pick(f); } return s.join(' '); };
+G.copyText = (p, n) => Array.from({ length: Math.min(n, 5) }, () => { const t = pickWords(p.n); const m = { copy: 'انسخ النص كما تراه', near: 'احفظ النص ثم اضغط «إخفاء» واكتبه', far: 'استمع للنص ثم اكتبه من الذاكرة' }[p.mode]; return { type: 'write', prompt: m, text: p.mode === 'far' ? null : t, hideBtn: p.mode === 'near', say: t, reveal: t, teach: true }; });
+G.orderWords = (p, n) => {
+  const S = cu('sentences', BANK.sentences).filter(s => words(s).length === p.n), out = [];
+  const pool = S.length ? S : cu('sentences', BANK.sentences);
+  for (let i = 0; i < n; i++) { const s = pool[i % pool.length], ws = words(s).slice(0, p.n); const ordr = shuffle(ws.map((w, j) => ({ k: j, l: w }))); out.push({ type: 'order', prompt: 'رتّب الكلمات لتكوّن جملة مفيدة', say: s, items: ordr, ans: ws.map((_, j) => j), rtl: true }); }
+  return shuffle(out);
+};
+G.orderSent = (p, n) => {
+  const out = []; const stories = BANK.stories;
+  for (let i = 0; i < n; i++) { const st = stories[i % stories.length].slice(0, p.n); out.push({ type: 'order', prompt: 'رتّب الجمل لتكوّن نصًّا مترابطًا', say: st.join(' '), items: shuffle(st.map((l, j) => ({ k: j, l }))), ans: st.map((_, j) => j), rtl: true, wide: true }); }
+  return out;
+};
+G.synant = (p, n) => {
+  const pool = cu(p.k, BANK[p.k]), out = [];
+  const sh = shuffle(pool);
+  for (let i = 0; i < Math.max(5, Math.min(n, 5)); i++) { const [a, b] = sh[i % sh.length]; const others = shuffle(pool.filter(x => x[0] !== a)).slice(0, 3).map(x => x[1]); out.push(mcq(p.k === 'syn' ? 'ما مرادف الكلمة؟' : 'ما ضد الكلمة؟', b, others, { say: (p.k === 'syn' ? 'مَا مُرَادِفُ كَلِمَةِ ' : 'مَا ضِدُّ كَلِمَةِ ') + a, ctx: `<div class="textbox">${a}</div>`, optSay: x => x, k: 3 })); }
+  return out;
+};
+const storyQ = (si, qi, hide) => { const st = BANK.stories[si], [q, a, o] = BANK.qa[si][qi]; const m = mcq(q, a, o, { say: q, optSay: x => x, k: 3, ctx: hide ? '' : `<div class="textbox small">${st.join(' ')}</div>` }); m.story = st.join(' '); m.hide = hide; return m; };
+G.comprehend = (p, n) => { const out = []; for (let s = 0; s < 2; s++) for (let q = 0; q < 5; q++) out.push(storyQ(s, q, false)); return out.slice(0, p.n); };
+G.listen = (p, n) => { const si = rnd(0, 1); const out = []; for (let q = 0; q < 5; q++) out.push(storyQ(si, q, true)); return out; };
+G.hamza = (p, n) => {
+  const pos = { first: 'أول الكلمة', mid: 'وسط الكلمة', last: 'آخر الكلمة' }, out = [], pool = cu('hamza:' + p.pos, BANK.hamza[p.pos]);
+  for (let i = 0; i < 4; i++) { const w = pool[i % pool.length]; out.push(mcq('أين تقع الهمزة في الكلمة؟', pos[p.pos], Object.values(pos).filter(x => x !== pos[p.pos]), { say: w, ctx: `<div class="textbox">${w}</div>`, k: 3 })); }
+  for (let i = 0; i < 4; i++) { const w = shuffle(pool)[i % pool.length]; out.push({ type: 'write', prompt: 'اسمع الكلمة المهموزة وارسمها بشكل الهمزة الصحيح', say: w, reveal: w, teach: true }); }
+  return out;
+};
+G.customWords = (p, n) => {
+  const items = p.items; if (!items.length) return [];
+  if (p.mode === 'teacher') return items.slice(0, n).map(w => ({ type: 'write', prompt: 'اقرأ أو اكتب ثم يقيّم المعلم', text: w, say: w, reveal: w, teach: true }));
+  return Array.from({ length: n }, () => hearPick(pick(items), items, Math.min(4, items.length)));
+};
+
+/* ===== الرياضيات ===== */
+G.countObjs = (p, n) => {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const l = lv(i, n), top = l === 1 ? Math.ceil(p.max / 2) : p.max, c = rnd(1, top), e = pick(objs);
+    if (p.read) out.push(mcq('كيف نقرأ هذا العدد؟', numWords(c), near(c, 4, 0, p.max).map(numWords), { say: 'كَيْفَ نَقْرَأُ هَذَا الْعَدَدَ؟', ctx: group(c, e) + `<div class="bignum">${toAr(c)}</div>`, k: 4, optSay: x => x, hint: numWords(c) }));
+    else out.push(mcq('كم عدد الأشياء؟', c, near(c, 3, 0, p.max), { say: 'كَمْ عَدَدُ الْأَشْيَاءِ؟', ctx: group(c, e), optSay: x => numWords(x), key: 'num' }));
+  }
+  out.forEach(q => { if (q.key === 'num') q.opts = q.opts.map(o => ({ l: toAr(o.l), s: numWords(o.l) })); });
+  return out;
+};
+G.writeNum = (p, n) => Array.from({ length: n }, (_, i) => { const l = lv(i, n), c = rnd(l === 1 ? 1 : 1, l === 1 ? Math.ceil(p.max / 2) : p.max); return { type: 'num', prompt: 'اكتب العدد', say: 'اُكْتُبِ الْعَدَدَ: ' + numWords(c), ctx: l < 3 ? group(c, pick(objs)) : `<div class="textbox">${numWords(c)}</div>`, fields: [''], ans: [c] }; });
+G.distinguish = (p, n) => Array.from({ length: n }, (_, i) => { const c = rnd(0, p.max), ops = uniq([c, ...near(c, 3, 0, p.max)]); const q = mcq('اختر العدد الذي تسمعه', c, ops.filter(x => x !== c), { say: numWords(c), big: true }); q.opts = q.opts.map(o => ({ l: toAr(o.l), s: numWords(o.l) })); return q; });
+G.compare = (p, n) => Array.from({ length: n }, (_, i) => {
+  const l = lv(i, n); let a = rnd(p.lo, p.hi), b = l === 1 ? Math.min(p.hi, a + rnd(1, Math.max(2, Math.floor((p.hi - p.lo) / 4)))) : rnd(p.lo, p.hi); if (l === 3 && Math.random() < .3) b = a; if (Math.random() < .5 && l < 3) [a, b] = [b, a];
+  const r = a > b ? '>' : a < b ? '<' : '=', w = { '>': 'أكبر من', '<': 'أصغر من', '=': 'يساوي' };
+  const q = { type: 'mcq', prompt: p.words ? 'اختر: أكثر من، أقل من، أو يساوي' : 'اختر الإشارة الصحيحة', say: 'قَارِنْ بَيْنَ ' + numWords(a) + ' وَ' + numWords(b), big: true, ctx: `<div class="cmp">${ltr(`<span>${toAr(a)}</span><span class="box">؟</span><span>${toAr(b)}</span>`)}</div>` + (p.hi <= 20 ? `<div class="cmprow">${group(a, '🔵')}${group(b, '🟠')}</div>` : ''), opts: ['>', '<', '='].map(s => ({ l: p.words ? { '>': 'أكثر من', '<': 'أقل من', '=': 'يساوي' }[s] : ltr(s) + `<small>${w[s]}</small>`, s: w[s] })), ans: ['>', '<', '='].indexOf(r), hint: 'العلامة تفتح على العدد الأكبر' }; return q;
+});
+G.orderNums = (p, n) => Array.from({ length: n }, (_, i) => {
+  const cnt = p.cnt || 4, set = new Set(); while (set.size < cnt) set.add(rnd(p.lo, p.hi)); const asc = Math.random() < .65, arr = [...set].sort((x, y) => x - y), ans = asc ? arr : [...arr].reverse();
+  return { type: 'order', prompt: asc ? 'رتّب الأعداد من الأصغر إلى الأكبر' : 'رتّب الأعداد من الأكبر إلى الأصغر', say: asc ? 'رَتِّبِ الْأَعْدَادَ مِنَ الْأَصْغَرِ إِلَى الْأَكْبَرِ' : 'رَتِّبِ الْأَعْدَادَ مِنَ الْأَكْبَرِ إِلَى الْأَصْغَرِ', items: shuffle(arr.map(x => ({ k: x, l: toAr(x) }))), ans: ans.map(x => x), ltr: true, ctx: p.line ? numberLine(p.lo, p.hi) : '' };
+});
+function numberLine(lo, hi) { const w = 300, step = w / (hi - lo); let s = `<svg viewBox="0 0 ${w + 20} 46" class="nline"><line x1="10" y1="20" x2="${w + 10}" y2="20" stroke="#25566a" stroke-width="3"/>`; for (let i = lo; i <= hi; i++) { const x = 10 + (i - lo) * step; s += `<line x1="${x}" y1="14" x2="${x}" y2="26" stroke="#25566a" stroke-width="2"/>`; if (hi - lo <= 12 || (i - lo) % 5 === 0) s += `<text x="${x}" y="42" font-size="11" text-anchor="middle" fill="#25566a">${toAr(i)}</text>`; } return s + '</svg>'; }
+function hundredChart(hi, mark) { let h = '<div class="hchart" dir="ltr">'; for (let i = 1; i <= 100; i++) h += `<span class="${i === mark ? 'mk' : ''}${i <= hi ? ' on' : ''}">${i === mark ? '؟' : toAr(i)}</span>`; return h + '</div>'; }
+G.hundred = (p, n) => Array.from({ length: n }, (_, i) => { const k = pick(['after', 'before', 'between']); let c = rnd(p.lo + 1, p.hi - 1); const t = { after: [`ما العدد الذي يأتي بعد ${toAr(c)}؟`, c + 1, 'بَعْدَ ' + numWords(c)], before: [`ما العدد الذي يأتي قبل ${toAr(c)}؟`, c - 1, 'قَبْلَ ' + numWords(c)], between: [`ما العدد الذي بين ${toAr(c - 1)} و ${toAr(c + 1)}؟`, c, 'بَيْنَ ' + numWords(c - 1) + ' وَ ' + numWords(c + 1)] }[k]; return { type: 'num', prompt: t[0], say: 'مَا الْعَدَدُ الَّذِي يَأْتِي ' + t[2] + '؟', ctx: hundredChart(0, k === 'after' ? c + 1 : k === 'before' ? c - 1 : c), fields: [''], ans: [t[1]] }; });
+G.readWords = (p, n) => Array.from({ length: n }, (_, i) => {
+  const c = rnd(p.lo, p.hi);
+  if (i % 2) { const q = mcq('اسمع ثم اختر العدد المكتوب', c, uniq([swapDigits(c), ...near(c, 3, p.lo, p.hi)]).filter(x => x !== c), { say: numWords(c), big: true }); q.opts = q.opts.map(o => ({ l: toAr(o.l), s: numWords(o.l) })); return q; }
+  const ws = uniq([numWords(c), ...[swapDigits(c), ...near(c, 3, p.lo, p.hi)].filter(x => x !== c).map(numWords)]).filter(x => x !== numWords(c)); return mcq('اختر القراءة الصحيحة للعدد', numWords(c), ws, { ctx: `<div class="bignum">${toAr(c)}</div>`, say: 'اقْرَأِ الْعَدَدَ', optSay: x => x, k: 3 });
+});
+G.forms = (p, n) => Array.from({ length: n }, (_, i) => {
+  const c = rnd(p.lo, p.hi), f = p.f[i % p.f.length];
+  if (f === 'ana') { const o = uniq([swapDigits(c), ...near(c, 3, p.lo, p.hi)]).filter(x => x !== c).map(analytic).filter(x => x !== analytic(c)); return mcq('اختر الصورة التحليلية للعدد', analytic(c), o, { ctx: `<div class="bignum">${toAr(c)}</div>`, say: 'اِخْتَرِ الصُّورَةَ التَّحْلِيلِيَّةَ لِلْعَدَدِ ' + numWords(c), k: 3 }); }
+  if (f === 'verb') return mcq('اختر الكتابة اللفظية للعدد', numWords(c), uniq([swapDigits(c), ...near(c, 3, p.lo, p.hi)]).filter(x => x !== c).map(numWords), { ctx: `<div class="bignum">${toAr(c)}</div>`, say: 'اِخْتَرِ الْكِتَابَةَ اللَّفْظِيَّةَ لِلْعَدَدِ', optSay: x => x, k: 3 });
+  return { type: 'num', prompt: i % 2 ? 'اكتب العدد بالصورة القياسية' : 'اكتب العدد بالصورة القياسية', say: 'اُكْتُبِ الْعَدَدَ بِالصُّورَةِ الْقِيَاسِيَّةِ: ' + numWords(c), ctx: `<div class="textbox">${p.f.includes('verb') && i % 2 ? numWords(c) : analytic(c)}</div>`, fields: [''], ans: [c] };
+});
+G.place = (p, n) => Array.from({ length: n }, (_, i) => {
+  const d = p.digits; let s = ''; for (let k = 0; k < d; k++) s += k === 0 ? rnd(1, 9) : rnd(0, 9); const idx = rnd(0, d - 1), dig = s[idx], posI = d - 1 - idx, digits = s.split('').map((c, j) => `<span class="${j === idx ? 'hl' : ''}">${toAr(c)}</span>`).join('');
+  const ctx = `<div class="bignum mx" dir="ltr">${digits}</div>`;
+  if (i % 2 === 0) return mcq('ما المنزلة التي فيها الرقم الملوّن؟', POS[posI], POS.slice(0, d).filter(x => x !== POS[posI]), { ctx, say: 'مَا الْمَنْزِلَةُ الَّتِي فِيهَا الرَّقْمُ الْمُلَوَّنُ؟', k: Math.min(4, d), optSay: x => x });
+  const v = +dig * Math.pow(10, posI); const ops = uniq([+dig * Math.pow(10, Math.min(d - 1, posI + 1)), +dig * Math.pow(10, Math.max(0, posI - 1)), +dig]).filter(x => x !== v); const q = mcq('ما قيمة الرقم الملوّن؟', v, [...ops, v * 10 || 10], { ctx, say: 'مَا قِيمَةُ الرَّقْمِ الْمُلَوَّنِ؟', k: 4 }); q.opts = q.opts.map(o => ({ l: toAr(o.l), s: numWords(+o.l) })); return q;
+});
+G.round = (p, n) => Array.from({ length: n }, () => {
+  const t = p.to, c = rnd(t + 1, t * 10 - 1), r = Math.round(c / t) * t, lo = Math.floor(c / t) * t, hi = lo + t, o = uniq([lo, hi, lo - t, hi + t]).filter(x => x !== r);
+  const q = mcq(`قرّب العدد إلى أقرب ${{ 10: 'عشرة', 100: 'مئة', 1000: 'ألف' }[t]}`, r, o, { ctx: `<div class="bignum">${toAr(c)}</div>`, say: 'قَرِّبِ الْعَدَدَ ' + numWords(c) + ' إِلَى أَقْرَبِ ' + { 10: 'عَشَرَة', 100: 'مِئَة', 1000: 'أَلْف' }[t], k: 3 }); q.opts = q.opts.map(o => ({ l: toAr(o.l), s: numWords(o.l) })); return q;
+});
+G.mul = (p, n) => Array.from({ length: n }, (_, i) => { const l = lv(i, n), a = pick(p.set), b = rnd(l === 1 ? 1 : 2, l === 1 ? 5 : 10); const m = l === 3 && Math.random() < .4; return { type: 'num', prompt: 'أوجد الناتج', say: m ? '' : numWords(a) + ' ضَرْبَ ' + numWords(b), ctx: `<div class="eq">${ltr(m ? `${toAr(a)} × <span class="box">؟</span> = ${toAr(a * b)}` : `${toAr(a)} × ${toAr(b)} = <span class="box">؟</span>`)}</div><div class="grid-mul" dir="ltr">${Array.from({ length: b }, () => `<span>${'🔵'.repeat(a)}</span>`).join('')}</div>`, fields: [''], ans: [m ? b : a * b] }; });
+G.div = (p, n) => Array.from({ length: n }, (_, i) => { const d = pick(p.set), q = rnd(1, 10); return { type: 'num', prompt: 'أوجد ناتج القسمة', say: numWords(d * q) + ' مَقْسُومًا عَلَى ' + numWords(d), ctx: `<div class="eq">${ltr(`${toAr(d * q)} ÷ ${toAr(d)} = <span class="box">؟</span>`)}</div>`, fields: [''], ans: [q] }; });
+const carry = (nums) => { const L = Math.max(...nums.map(x => String(x).length)); let c = 0; for (let i = 0; i < L; i++) { const s = nums.reduce((a, x) => a + (Math.floor(x / Math.pow(10, i)) % 10), 0) + c; if (s >= 10) return true; c = 0; } return false; };
+const borrow = (a, b) => { for (let i = 0; i < 4; i++) { if (Math.floor(a / Math.pow(10, i)) % 10 < Math.floor(b / Math.pow(10, i)) % 10) return true; } return false; };
+G.addsub = (p, n) => Array.from({ length: n }, (_, i) => {
+  let nums, ans, op = p.op;
+  if (p.max) {
+    if (p.zero === 'add0') { const a = rnd(0, p.max); nums = Math.random() < .5 ? [a, 0] : [0, a]; ans = a; }
+    else if (p.zero === 'sub0') { const a = rnd(1, p.max); nums = [a, 0]; ans = a; }
+    else if (p.zero === 'suball') { const a = rnd(1, p.max); nums = [a, a]; ans = 0; }
+    else if (op === '+') { const a = rnd(0, p.max); const b = rnd(0, p.max - a); nums = [a, b]; ans = a + b; }
+    else { const a = rnd(0, p.max), b = rnd(0, a); nums = [a, b]; ans = a - b; }
+  } else {
+    const lo = Math.pow(10, p.d - 1), hi = Math.pow(10, p.d) - 1; let g = 0;
+    do { if (op === '+') nums = Array.from({ length: p.k }, () => rnd(lo, hi)); else { const a = rnd(lo, hi), b = rnd(lo, a - 1 > lo ? a - 1 : lo); nums = [a, b]; } g++; }
+    while (g < 3000 && !(op === '+' ? (carry(nums) === p.rg) : (nums[0] > nums[1] && borrow(nums[0], nums[1]) === p.rg)));
+    ans = op === '+' ? nums.reduce((a, b) => a + b, 0) : nums[0] - nums[1];
+  }
+  const sym = op === '+' ? '+' : '−', vert = p.o === 'v' || p.d, say = nums.map(numWords).join(op === '+' ? ' زَائِدًا ' : ' نَاقِصًا ');
+  const ctx = vert ? `<div class="vert" dir="ltr">${nums.map((x, j) => `<div>${j === nums.length - 1 ? '<u>' : ''}<em>${j === nums.length - 1 ? sym : ''}</em>${toAr(x)}${j === nums.length - 1 ? '</u>' : ''}</div>`).join('')}</div>` : `<div class="eq">${ltr(nums.map(toAr).join(` ${sym} `) + ' = <span class="box">؟</span>')}</div>`;
+  return { type: 'num', prompt: op === '+' ? 'اجمع' : 'اطرح', say, ctx, fields: [''], ans: [ans] };
+});
+/* كسور */
+function pie(k, n) { const r = 56, c = 60; let s = `<svg viewBox="0 0 120 120" class="pie">`; for (let i = 0; i < n; i++) { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2; const d = n === 1 ? '' : `M${c},${c} L${c + r * Math.cos(a0)},${c + r * Math.sin(a0)} A${r},${r} 0 ${1 / n > .5 ? 1 : 0} 1 ${c + r * Math.cos(a1)},${c + r * Math.sin(a1)} Z`; s += `<path d="${d}" fill="${i < k ? '#e0a63c' : '#fff'}" stroke="#25566a" stroke-width="2"/>`; } return s + '</svg>'; }
+const setPic = (k, n) => `<div class="objs">${Array.from({ length: n }, (_, i) => `<span class="${i < k ? '' : 'dim'}">⭐</span>`).join('')}</div>`;
+G.fracRead = (p, n) => Array.from({ length: n }, () => { const d = rnd(2, p.k === 'set' ? 8 : 8), k = rnd(1, d - 1), ws = [fracWords(k, d)]; const others = shuffle([[k + 1 < d ? k + 1 : k - 1 || 1, d], [k, d + 1 > 10 ? d - 1 : d + 1], [d - k, d]]).map(([a, b]) => fracWords(a, b)).filter(x => x !== ws[0]); return mcq('اختر قراءة الكسر', ws[0], others, { ctx: `${p.k === 'set' ? setPic(k, d) : pie(k, d)}<div class="bignum">${frac(k, d)}</div>`, say: 'اقْرَأِ الْكَسْرَ', optSay: x => x, k: 3 }); });
+G.fracWrite = (p, n) => Array.from({ length: n }, () => { const d = rnd(2, 8), k = rnd(1, d - 1); return { type: 'num', prompt: 'اكتب الكسر: ' + fracWords(k, d), say: 'اُكْتُبِ الْكَسْرَ: ' + fracWords(k, d), ctx: `${p.k === 'set' ? setPic(k, d) : pie(k, d)}<div class="textbox">${fracWords(k, d)}</div>`, fields: ['البسط', 'المقام'], ans: [k, d], frac: true }; });
+/* أشكال */
+const SH = {
+  'المربع': { s: 4, v: 4, svg: '<rect x="20" y="20" width="80" height="80"/>' }, 'المستطيل': { s: 4, v: 4, svg: '<rect x="8" y="34" width="104" height="52"/>' },
+  'المثلث': { s: 3, v: 3, svg: '<polygon points="60,12 108,100 12,100"/>' }, 'الدائرة': { s: 0, v: 0, svg: '<circle cx="60" cy="60" r="46"/>' },
+  'شبه المنحرف': { s: 4, v: 4, svg: '<polygon points="34,28 86,28 112,96 8,96"/>' }, 'السداسي': { s: 6, v: 6, svg: '<polygon points="30,18 90,18 116,60 90,102 30,102 4,60"/>' }
+};
+const shapeSvg = (name, c = '#6aa5b8') => `<svg viewBox="0 0 120 120" class="shape" fill="${c}" stroke="#25566a" stroke-width="3">${SH[name].svg}</svg>`;
+G.shapes = (p, n) => Array.from({ length: n }, (_, i) => {
+  const names = Object.keys(SH), nm = pick(names);
+  if (p.k === 'name') { if (i % 2) { const o = shuffle(names.filter(x => x !== nm)).slice(0, 3); const q = mcq('اختر اسم الشكل', nm, o, { ctx: shapeSvg(nm), say: 'مَا اسْمُ هَذَا الشَّكْلِ؟', optSay: x => x }); return q; } const o = shuffle(names.filter(x => x !== nm)).slice(0, 3); const arr = shuffle([nm, ...o]); return { type: 'mcq', prompt: 'اختر الشكل: ' + nm, say: 'اخْتَرِ الشَّكْلَ: ' + nm, opts: arr.map(x => ({ l: shapeSvg(x), s: x })), ans: arr.indexOf(nm), grid: true }; }
+  const key = p.k === 'sides' ? 's' : 'v', c = SH[nm][key], o = uniq([0, 3, 4, 6]).filter(x => x !== c); const q = mcq(p.k === 'sides' ? 'كم ضلعًا لهذا الشكل؟' : 'كم رأسًا لهذا الشكل؟', c, o, { ctx: shapeSvg(nm) + `<div class="textbox">${nm}</div>`, say: (p.k === 'sides' ? 'كَمْ ضِلْعًا لِلشَّكْلِ: ' : 'كَمْ رَأْسًا لِلشَّكْلِ: ') + nm, k: 4 }); q.opts = q.opts.map(x => ({ l: toAr(x.l), s: numWords(+x.l) })); return q;
+});
+</script><script>/* ===== منصة يسير التعليمية — الواجهة والمنطق ===== */
+const KEY = 'yaser.v1';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let DB = { v: 1, students: [], teacher: { h: null }, custom: { words: {}, skills: [], overrides: {}, subjects: {}, grades: {} }, settings: { rate: .7, sound: true, tashkeel: false, voice: null } };
+function loadDB() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v) DB = Object.assign(DB, d); } catch (e) { } DB.custom = Object.assign({ words: {}, skills: [], overrides: {}, subjects: {}, grades: {} }, DB.custom); DB.settings = Object.assign({ rate: .7, sound: true, tashkeel: false, voice: null }, DB.settings); CUSTOM = DB.custom; }
+let saveErr = false;
+const SRV = { on: false, code: null, token: null };
+async function apiCall(p, o = {}) { const h = { 'Content-Type': 'application/json' }; if (SRV.token) h.Authorization = 'Bearer ' + SRV.token; const r = await fetch('/api/' + p, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined }); let j = {}; try { j = await r.json(); } catch (e) { } if (!r.ok) { const e = new Error(j.error || 'خطأ'); e.status = r.status; throw e; } return j; }
+const EMPTYC = () => ({ words: {}, skills: [], overrides: {}, subjects: {}, grades: {} });
+let _pc = null; function pushCustomSoon() { clearTimeout(_pc); _pc = setTimeout(() => apiCall('class/' + SRV.code + '/custom', { method: 'PUT', body: { custom: DB.custom } }).catch(e => toast('تعذّر مزامنة التعديلات: ' + e.message)), 800); }
+function getQ() { try { return JSON.parse(localStorage.getItem('yaser.q') || '[]'); } catch (e) { return []; } }
+function setQ(q) { try { localStorage.setItem('yaser.q', JSON.stringify(q.slice(-300))); } catch (e) { } }
+async function flushQ() { if (!SRV.on || !SRV.code) return; let q = getQ().filter(x => x.code === SRV.code); const rest = getQ().filter(x => x.code !== SRV.code); const keep = []; for (const x of q) { try { await apiCall('class/' + x.code + '/progress', { method: 'POST', body: x.b }); } catch (e) { if (!e.status || e.status >= 500 || e.status === 429) keep.push(x); } } setQ([...rest, ...keep]); }
+function pushProg(sid, oid, entry, ok) { const x = { code: SRV.code, b: { sid, oid, entry, ok } }; setQ([...getQ(), x]); flushQ(); }
+async function loadClass() {
+  const r = await apiCall('class/' + SRV.code); const old = Object.fromEntries(DB.students.map(s => [s.id, s.prog]));
+  DB.students = r.students.map(s => ({ ...s, prog: old[s.id] || {} })); DB.custom = Object.assign(EMPTYC(), r.custom); CUSTOM = DB.custom;
+  if (SRV.token && !r.teacher) { SRV.token = null; ST.teacherOn = false; sessionStorage.removeItem('yaser.tok'); }
+  if (r.teacher) ST.teacherOn = true; return r;
+}
+async function refreshAll() { if (!SRV.on || !ST.teacherOn) return; try { const r = await apiCall('class/' + SRV.code + '/allprog'); await loadClass(); DB.students.forEach(s => s.prog = r.prog[s.id] || {}); } catch (e) { toast(e.message); } }
+async function boot() {
+  loadDB();
+  try { const r = await fetch('/api/ping'); const j = await r.json(); SRV.on = !!j.server; } catch (e) { SRV.on = false; }
+  if (SRV.on) { SRV.code = localStorage.getItem('yaser.code'); SRV.token = sessionStorage.getItem('yaser.tok'); DB.students = []; DB.custom = EMPTYC(); CUSTOM = DB.custom;
+    if (SRV.code) { try { await loadClass(); flushQ(); } catch (e) { if (e.status === 404) { SRV.code = null; localStorage.removeItem('yaser.code'); } else toast('تعذّر الاتصال بالخادم'); } } }
+  render();
+}
+window.addEventListener('online', () => flushQ());
+function save() { try { const d = SRV.on ? { v: 1, students: [], teacher: { h: null }, custom: EMPTYC(), settings: DB.settings } : DB; localStorage.setItem(KEY, JSON.stringify(d)); saveErr = false; if (SRV.on && ST.teacherOn && SRV.code) pushCustomSoon(); } catch (e) { saveErr = true; toast('تعذّر الحفظ على هذا الجهاز (التخزين ممتلئ أو معطّل).'); } }
+async function hash(p) { const s = 'yaser|' + p; try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'f' + h; } }
+const ST = { view: 'home', sid: null, subj: null, grade: 'all', skill: null, sess: null, teacherOn: false, tab: 'students', mem: null };
+
+/* ---------- الصوت ---------- */
+let VOICE = null, HAS_AR = false;
+function loadVoices() { if (!('speechSynthesis' in window)) return; const v = speechSynthesis.getVoices().filter(x => /^ar/i.test(x.lang)); const q = x => (/enhanced|premium|neural|natural|online/i.test(x.name) ? 4 : 0) + (/^ar[-_]SA/i.test(x.lang) ? 2 : 0) + (x.localService ? 0 : 1); VOICE = v.find(x => x.voiceURI === DB.settings.voice) || v.sort((a, b) => q(b) - q(a))[0] || null; HAS_AR = !!VOICE; }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (ST.view === 'home') render(); }; }
+function speechText(t) { let x = String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, ' ').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); x = x.replace(/\s+/g, ' ').trim(); x = x.split(' ').map(w => /^[\u0621-\u064A][\u064E\u064F\u0650][اوي]$/.test(w) ? w[0] + w[2] + '، ' + w[0] + w[2] : w).join(' '); if (!DB.settings.tashkeel && x.split(' ').length > 3) x = x.replace(/[\u064B-\u0652\u0670]/g, ''); return x.replace(/\s+/g, ' ').trim(); }
+function say(t, rate) { if (!t || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speechText(t)); u.lang = (VOICE && VOICE.lang) || 'ar-SA'; if (VOICE) u.voice = VOICE; u.rate = rate || DB.settings.rate; u.pitch = 1; speechSynthesis.speak(u); } catch (e) { } }
+let AC = null;
+function tone(f, d, t = 0, type = 'sine', v = .15) { if (!DB.settings.sound) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; o.connect(g); g.connect(AC.destination); const s = AC.currentTime + t; g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.start(s); o.stop(s + d); } catch (e) { } }
+const sfxOK = () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, i * .09)); };
+const sfxNo = () => { tone(300, .25, 0, 'triangle', .1); };
+const sfxWin = () => { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, .25, i * .11)); };
+function confetti() { const c = document.createElement('div'); c.className = 'confetti'; for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.cssText = `left:${rnd(0, 100)}%;background:${pick(['#e0a63c', '#25566a', '#d9674a', '#6aa5b8', '#7fb069'])};animation-delay:${Math.random() * .4}s;transform:rotate(${rnd(0, 360)}deg)`; c.appendChild(s); } document.body.appendChild(c); setTimeout(() => c.remove(), 2200); }
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+
+/* ---------- المهارات (مع التخصيصات) ---------- */
+function allSubjects() { return { ...SUBJECTS, ...Object.fromEntries(Object.entries(DB.custom.subjects).map(([k, v]) => [k, v])) }; }
+function allGrades() { return { ...GRADES, ...DB.custom.grades }; }
+function allSkills() {
+  const ov = DB.custom.overrides;
+  const base = SKILLS.map(s => ({ ...s, objs: s.objs.map(o => ({ ...o, m: ov[o.id]?.m ?? o.m, hidden: !!ov[o.id]?.hidden })) }));
+  const cs = DB.custom.skills.map(s => ({ ...s, custom: true, objs: s.objs.map(o => ({ ...o, m: ov[o.id]?.m ?? o.m, hidden: !!ov[o.id]?.hidden })) }));
+  return [...base, ...cs];
+}
+const skillById = id => allSkills().find(s => s.id === id);
+const objById = id => { for (const s of allSkills()) for (const o of s.objs) if (o.id === id) return [s, o]; return []; };
+const stu = () => DB.students.find(s => s.id === ST.sid);
+function prog(sid, oid) { const s = DB.students.find(x => x.id === sid); return s && s.prog && s.prog[oid]; }
+function status(sid, o) { const p = prog(sid, o.id); if (!p) return 'new'; if (p.ok) return 'ok'; if (o.T && !p.a.some(a => a.te)) return 'wait'; return 'try'; }
+const STL = { new: ['جديد', '#8a9aa3'], try: ['تدرّب', '#e0a63c'], wait: ['بانتظار المعلم', '#6c7bb5'], ok: ['أتقنت ✓', '#4f9a5b'] };
+function skillProg(sid, s) { const vis = s.objs.filter(o => !o.hidden); const ok = vis.filter(o => status(sid, o) === 'ok').length; return { ok, n: vis.length }; }
+
+/* ---------- الشرح التوضيحي ---------- */
+const EX = {
+  letter: ['نَسْتَمِعُ إِلَى صَوْتِ الْحَرْفِ، ثُمَّ نَنْظُرُ إِلَى شَكْلِهِ، ثُمَّ نَقْرَؤُهُ مَعَ الْفَتْحَةِ وَالضَّمَّةِ وَالْكَسْرَةِ.', () => `<div class="demo">${['بَ', 'بُ', 'بِ', 'بَا', 'بُو', 'بِي', 'أَبْ'].map(x => `<button class="chip big" data-a="say" data-t="${x}">${x}</button>`).join('')}</div>`],
+  letterforms: ['لِلْحَرْفِ أَشْكَالٌ مُخْتَلِفَةٌ: مُنْفَصِلٌ، وَفِي أَوَّلِ الْكَلِمَةِ، وَفِي وَسَطِهَا، وَفِي آخِرِهَا.', () => `<div class="demo">${['ب', 'بـ', 'ـبـ', 'ـب'].map(x => `<span class="chip big">${x.replace(/ـ/g, '\u200d')}</span>`).join('')}</div>`],
+  vowels: ['الْفَتْحَةُ وَالضَّمَّةُ وَالْكَسْرَةُ حَرَكَاتٌ قَصِيرَةٌ، وَالْأَلِفُ وَالْوَاوُ وَالْيَاءُ حَرَكَاتٌ طَوِيلَةٌ.', () => `<div class="demo">${['جَمَل ← بَاب', 'دُبّ ← نُور', 'سِنّ ← فِيل'].map(x => `<button class="chip" data-a="say" data-t="${x.split(' ← ')[0]}">${x}</button>`).join('')}</div>`],
+  tanween: ['التَّنْوِينُ نُونٌ سَاكِنَةٌ تَأْتِي فِي آخِرِ الِاسْمِ: فَتْحَتَانِ أَوْ ضَمَّتَانِ أَوْ كَسْرَتَانِ.', () => `<div class="demo">${['كِتَابًا', 'كِتَابٌ', 'كِتَابٍ'].map(x => `<button class="chip big" data-a="say" data-t="${x}">${x}</button>`).join('')}</div>`],
+  sunmoon: ['اللَّامُ الشَّمْسِيَّةُ لَا تُنْطَقُ وَيَأْتِي بَعْدَهَا حَرْفٌ مُشَدَّدٌ، أَمَّا اللَّامُ الْقَمَرِيَّةُ فَتُنْطَقُ.', () => `<div class="demo">${['الشَّمْس', 'الْقَمَر'].map(x => `<button class="chip big" data-a="say" data-t="${x}">${x}</button>`).join('')}</div>`],
+  taa: ['التَّاءُ الْمَرْبُوطَةُ فِي آخِرِ الِاسْمِ تُنْطَقُ هَاءً عِنْدَ الْوَقْفِ، وَالتَّاءُ الْمَفْتُوحَةُ تُنْطَقُ تَاءً.', () => `<div class="demo">${['مَدْرَسَة', 'بَيْت', 'وَجْه'].map(x => `<button class="chip big" data-a="say" data-t="${x}">${x}</button>`).join('')}</div>`],
+  analysis: ['نُقَسِّمُ الْجُمْلَةَ إِلَى كَلِمَاتٍ، وَالْكَلِمَةَ إِلَى مَقَاطِعَ، وَالْمَقْطَعَ إِلَى أَصْوَاتٍ.', () => `<div class="demo"><span class="chip">أُحِبُّ وَطَنِي</span> ⬇ <span class="chip">أُحِبُّ</span><span class="chip">وَطَنِي</span> ⬇ <span class="chip">أُ</span><span class="chip">حِبْ</span></div>`],
+  read: ['نَقْرَأُ النَّصَّ بِهُدُوءٍ، وَنَنْتَبِهُ لِلْحَرَكَاتِ، وَنَقِفُ عِنْدَ نِهَايَةِ الْجُمْلَةِ.', () => `<div class="demo"><span class="chip">📖 اِقْرَأْ ← تَوَقَّفْ ← اِقْرَأْ</span></div>`],
+  write: ['نَنْظُرُ إِلَى الْكَلِمَةِ جَيِّدًا، ثُمَّ نَكْتُبُهَا بِخَطٍّ وَاضِحٍ عَلَى السَّطْرِ.', () => `<div class="demo"><span class="chip big">✏️ كَلِمَة</span></div>`],
+  synant: ['الْمُرَادِفُ كَلِمَةٌ مَعْنَاهَا قَرِيبٌ، وَالضِّدُّ كَلِمَةٌ مَعْنَاهَا عَكْسُ الْكَلِمَةِ.', () => `<div class="demo"><span class="chip">كَبِير = ضَخْم</span><span class="chip">كَبِير ↔ صَغِير</span></div>`],
+  order: ['نُرَتِّبُ الْكَلِمَاتِ أَوِ الْجُمَلَ حَتَّى يُصْبِحَ الْكَلَامُ مُفِيدًا.', () => `<div class="demo"><span class="chip">الْمَدْرَسَةِ</span><span class="chip">إِلَى</span><span class="chip">ذَهَبَ</span> ⬇ <span class="chip">ذَهَبَ إِلَى الْمَدْرَسَةِ</span></div>`],
+  hamza: ['الْهَمْزَةُ قَدْ تَكُونُ فِي أَوَّلِ الْكَلِمَةِ أَوْ وَسَطِهَا أَوْ آخِرِهَا.', () => `<div class="demo"><span class="chip big">أَسَد</span><span class="chip big">رَأْس</span><span class="chip big">مَاء</span></div>`],
+  listen: ['نَسْتَمِعُ بِانْتِبَاهٍ إِلَى النَّصِّ، ثُمَّ نُجِيبُ عَنِ الْأَسْئِلَةِ.', () => `<div class="demo"><span class="chip big">👂</span></div>`],
+  count: ['نَعُدُّ الْأَشْيَاءَ وَاحِدًا وَاحِدًا، وَآخِرُ عَدَدٍ نَقُولُهُ هُوَ عَدَدُهَا.', () => `${group(5, '🍎')}<div class="bignum">${toAr(5)}</div>`],
+  compare: ['نُقَارِنُ بَيْنَ عَدَدَيْنِ: الْعَدَدُ الْأَكْبَرُ مَعَهُ أَشْيَاءُ أَكْثَرُ. إِشَارَةُ الْمُقَارَنَةِ تَفْتَحُ عَلَى الْعَدَدِ الْأَكْبَرِ.', () => `<div class="cmp">${ltr(`${toAr(5)} <span class="box">&gt;</span> ${toAr(3)}`)}</div>${group(5, '🔵')}${group(3, '🟠')}`],
+  numline: ['خَطُّ الْأَعْدَادِ يُرَتِّبُ الْأَعْدَادَ مِنَ الْأَصْغَرِ إِلَى الْأَكْبَرِ.', () => numberLine(0, 10)],
+  hundred: ['لَوْحَةُ الْمِئَةِ تُسَاعِدُنَا عَلَى الْعَدِّ مِنْ وَاحِدٍ إِلَى مِئَةٍ.', () => hundredChart(30, 0)],
+  place: ['لِكُلِّ رَقْمٍ مَنْزِلَةٌ: آحَادٌ، ثُمَّ عَشَرَاتٌ، ثُمَّ مِئَاتٌ، ثُمَّ أُلُوفٌ.', () => `<div class="bignum mx" dir="ltr"><span class="hl">${toAr(3)}</span>${toAr(4)}${toAr(5)}</div><div class="textbox">${analytic(345)}</div>`],
+  addobjs: ['الْجَمْعُ يَعْنِي أَنْ نَضُمَّ، وَالطَّرْحُ يَعْنِي أَنْ نُنْقِصَ.', () => `<div class="bignum mx" dir="ltr">🍎🍎 + 🍎 = 🍎🍎🍎</div><div class="eq">${ltr(`${toAr(2)} + ${toAr(1)} = ${toAr(3)}`)}</div>`],
+  addv: ['نَجْمَعُ أَوْ نَطْرَحُ الْآحَادَ أَوَّلًا ثُمَّ الْعَشَرَاتِ. إِذَا زَادَ الْمَجْمُوعُ عَلَى تِسْعَةٍ نُعِيدُ التَّجْمِيعَ.', () => `<div class="vert" dir="ltr"><div>${toAr(27)}</div><div><u><em>+</em>${toAr(35)}</u></div><div>${toAr(62)}</div></div>`],
+  round: ['نُقَرِّبُ الْعَدَدَ: إِنْ كَانَ الرَّقْمُ خَمْسَةً أَوْ أَكْثَرَ نَرْفَعُ، وَإِنْ كَانَ أَقَلَّ نُبْقِي.', () => `<div class="bignum">${toAr(47)} ← ${toAr(50)}</div>`],
+  mul: ['الضَّرْبُ جَمْعٌ مُتَكَرِّرٌ، وَالْقِسْمَةُ تَوْزِيعٌ بِالتَّسَاوِي.', () => `<div class="eq">${ltr(`${toAr(3)} × ${toAr(4)} = ${toAr(12)}`)}</div><div class="grid-mul" dir="ltr">${'<span>🔵🔵🔵</span>'.repeat(4)}</div>`],
+  fraction: ['الْكَسْرُ جُزْءٌ مِنَ الْكُلِّ: الْعَدَدُ الْأَعْلَى هُوَ الْبَسْطُ، وَالْعَدَدُ الْأَسْفَلُ هُوَ الْمَقَامُ.', () => `${pie(3, 4)}<div class="bignum">${frac(3, 4)}</div>`],
+  shapes: ['نَتَعَرَّفُ إِلَى الْأَشْكَالِ بِعَدَدِ أَضْلَاعِهَا وَرُؤُوسِهَا.', () => `<div class="demo">${Object.keys(SH).map(k => `<div class="shapecard">${shapeSvg(k)}<div>${k}</div></div>`).join('')}</div>`]
+};
+const EXN = { 'أَبْ': 'أَبْ' };
+
+/* ---------- التنقل ---------- */
+function go(v, o = {}) { Object.assign(ST, { view: v }, o); render(); window.scrollTo(0, 0); }
+function render() {
+  const app = $('#app'); const v = ST.view;
+  let h = '';
+  if (v === 'class') h = viewClass();
+  else if (v === 'who') h = viewWho();
+  else if (!ST.sid && v !== 'teacher') { ST.view = 'who'; h = viewWho(); }
+  else h = ({ home: viewHome, subj: viewSkills, skill: viewSkill, sess: viewSess, res: viewRes, mem: viewMem, teacher: viewTeacher, print: viewPrint })[v]();
+  app.innerHTML = (v === 'print' ? '' : topbar()) + `<main class="${v}">` + h + '</main>';
+  if (v === 'sess') afterQ();
+  if (v === 'skill') { } if (v === 'mem') afterMem();
+}
+function topbar() { const s = stu(); return `<header><button class="logo" data-a="home">🌱 <b>منصة يسير</b></button><div class="hb">${SRV.on && SRV.code ? `<button class="chip" data-a="cls">🏫 ${SRV.code}</button>` : ''}${s ? `<button class="chip" data-a="who">👤 ${esc(s.name)}</button>` : ''}<button class="ib" data-a="settings" aria-label="الإعدادات">⚙️</button><button class="ib" data-a="teacher" aria-label="المعلم">🔒</button></div></header>`; }
+function viewClass() {
+  return `<section class="card center"><div class="hero">🏫</div><h1>رمز الفصل</h1><p class="muted">أدخل الرمز الذي أعطتك إياه المعلمة.</p><form data-f="joinclass" class="row"><input name="c" placeholder="مثال: 7KQ2PM" required maxlength="8" style="text-transform:uppercase;letter-spacing:.2em;text-align:center" autocomplete="off"><button class="big pri">دخول</button></form><hr><h3>للمعلمة: إنشاء فصل جديد</h3><p class="muted">اختاري رمزًا سريًا (4 إلى 8 أرقام) للوحة المعلم. سيظهر لك رمز الفصل لتشاركيه مع الطالبات.</p><form data-f="mkclass" class="row"><input name="p" type="password" inputmode="numeric" placeholder="رمز المعلم" required minlength="4" maxlength="8"><button class="big">➕ إنشاء الفصل</button></form></section>`;
+}
+function viewWho() {
+  const sts = DB.students;
+  return `<section class="card center"><div class="hero">👋</div><h1>من سيتعلّم اليوم؟</h1>${sts.length ? `<div class="grid2">${sts.map(s => `<button class="big av" data-a="pick" data-id="${s.id}"><span>${s.av || '🙂'}</span>${esc(s.name)}<small>${esc(allGrades()[s.grade] || '')}</small></button>`).join('')}</div>` : '<p class="muted">لا يوجد طلاب بعد. أضف طالبًا (اسمًا مستعارًا أو رمزًا) — لا تكتب اسمًا كاملًا حفاظًا على الخصوصية.</p>'}${(!SRV.on || ST.teacherOn) ? `<form data-f="addstu" class="row"><input name="n" placeholder="اسم مستعار أو رمز" required maxlength="20"><select name="g">${Object.entries(allGrades()).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="big pri">➕ إضافة</button></form>` : `<p class="muted">لا ترى اسمك؟ تضيف المعلمة الأسماء من لوحة المعلم 🔒</p>`}</section>`;
+}
+function viewHome() {
+  const s = stu(), subs = allSubjects();
+  return `<section class="card center"><div class="hero">${s.av || '🙂'}</div><h1>مرحبًا ${esc(s.name)}!</h1><p class="muted">اختر المادة، ثم اختر أي مهارة تريد التدرّب عليها — بغضّ النظر عن الصف.</p>
+  <div class="grid2">${Object.entries(subs).map(([k, v]) => { const sk = allSkills().filter(x => x.s === k); const p = sk.reduce((a, x) => { const q = skillProg(s.id, x); return [a[0] + q.ok, a[1] + q.n]; }, [0, 0]); return `<button class="big sub" style="--c:${v.color || '#25566a'}" data-a="subj" data-k="${k}"><span class="ico">${v.icon || '📘'}</span>${esc(v.name)}<small>${toAr(p[0])} من ${toAr(p[1])} هدفًا مُتقنًا</small></button>`; }).join('')}</div>
+  ${!HAS_AR && 'speechSynthesis' in window ? '<p class="warn">⚠️ لم يُعثر على صوت عربي في هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات الجهاز ليعمل الصوت.</p>' : ''}${!('speechSynthesis' in window) ? '<p class="warn">⚠️ هذا المتصفح لا يدعم القراءة الصوتية.</p>' : ''}</section>`;
+}
+function viewSkills() {
+  const s = stu(), subj = allSubjects()[ST.subj], gr = allGrades();
+  let list = allSkills().filter(x => x.s === ST.subj && x.objs.some(o => !o.hidden));
+  if (ST.grade !== 'all') list = list.filter(x => String(x.g) === String(ST.grade));
+  return `<section><div class="bar"><button class="ib" data-a="home">➡️</button><h2>${subj.icon || ''} ${esc(subj.name)}</h2></div>
+  <div class="chips">${['all', ...Object.keys(gr)].map(k => `<button class="chip ${String(ST.grade) === String(k) ? 'on' : ''}" data-a="grade" data-k="${k}">${k === 'all' ? 'كل الصفوف' : esc(gr[k])}</button>`).join('')}</div>
+  <div class="list">${list.map(x => { const p = skillProg(s.id, x); return `<button class="skill" data-a="skill" data-id="${x.id}"><span class="gt">${esc(gr[x.g] || '')}</span><b>${esc(x.title)}</b><span class="dots">${Array.from({ length: p.n }, (_, i) => `<i class="${i < p.ok ? 'f' : ''}"></i>`).join('')}</span></button>`; }).join('') || '<p class="muted">لا توجد مهارات في هذا الاختيار.</p>'}</div></section>`;
+}
+function memAvail(sk) { const g = sk.objs[0].gen; return ['letterRead', 'letterWrite', 'countObjs', 'writeNum', 'distinguish'].includes(g); }
+function viewSkill() {
+  const sk = skillById(ST.skill), s = stu(), ex = EX[sk.vis] || ['', () => ''];
+  const objs = sk.objs.filter(o => !o.hidden);
+  return `<section><div class="bar"><button class="ib" data-a="subj" data-k="${sk.s}">➡️</button><h2>${esc(sk.title)}</h2></div>
+  <div class="card"><div class="row between"><b>🎓 شرح مبسّط</b><button class="chip" data-a="say" data-t="${esc(ex[0])}">🔊 استمع</button></div><p class="expl">${ex[0]}</p>${ex[1]()}</div>
+  ${sk.book ? '<p class="note">📘 هذه المهارة مرتبطة بالكتاب المقرر؛ تُعرض كلمات ونصوص بديلة حتى يضيف المعلم مفردات الكتاب.</p>' : ''}
+  <h3>الأهداف التدريبية</h3><div class="list">${objs.map((o, i) => { const st = status(s.id, o), p = prog(s.id, o.id), [lb, col] = STL[st]; return `<div class="obj"><div class="ot">${esc(o.t)}</div><div class="row between"><span class="tag" style="background:${col}">${lb}</span><span class="muted">الإتقان المطلوب ${toAr(o.m)}٪${p && p.best != null ? ` — أفضل نتيجة ${toAr(p.best)}٪` : ''}${o.T ? ' — بتقييم المعلم' : ''}</span></div><button class="big pri" data-a="start" data-id="${o.id}">▶️ ابدأ التدريب</button></div>`; }).join('')}</div>
+  <div class="row">${memAvail(sk) ? `<button class="big" data-a="mem" data-id="${sk.id}">🧩 لعبة الذاكرة</button>` : ''}<button class="big" data-a="ws" data-id="${sk.id}">🖨️ ورقة عمل</button></div></section>`;
+}
+
+/* ---------- الجلسة ---------- */
+function startSession(oid) {
+  const [sk, o] = objById(oid); if (!o) return;
+  const gen = o.gen === 'customWords' ? G.customWords : G[o.gen]; let qs = [];
+  try { qs = gen(o.p, o.T ? 5 : 10); } catch (e) { console.error(e); }
+  if (!qs.length) { toast('لا توجد مفردات لهذا الهدف بعد. أضفها من لوحة المعلم.'); return; }
+  ST.sess = { oid, sk, o, qs, i: 0, res: [], q: null, wrong: 0, done: false };
+  go('sess');
+}
+function viewSess() {
+  const S = ST.sess, q = S.qs[S.i]; S.q = { wrong: 0, solved: false, state: {} };
+  return `<section class="sess"><div class="bar"><button class="ib" data-a="exit">✖</button><div class="prog">${S.qs.map((_, i) => `<i class="${i < S.i ? 'f' : i === S.i ? 'c' : ''}"></i>`).join('')}</div><span class="muted">${toAr(S.i + 1)}/${toAr(S.qs.length)}</span></div>
+  <div class="card q" id="qa">${qHTML(q)}</div><div id="msg" class="msg"></div><div id="act" class="row"></div></section>`;
+}
+function qHTML(q) {
+  let h = `<div class="prompt"><span>${esc(q.prompt)}</span><span class="row"><button class="chip" data-a="sayq">🔊 اسمع</button><button class="chip" data-a="sayslow">🐢 ببطء</button></span></div>`;
+  if (q.note) h += `<div class="muted">${q.note}</div>`;
+  if (q.ctx) h += `<div class="ctx">${q.ctx}</div>`;
+  if (q.type === 'mcq') h += `<div class="opts ${q.grid ? 'grid' : ''}">${q.opts.map((o, i) => `<button class="opt ${q.big ? 'bigopt' : ''}" data-a="opt" data-i="${i}">${o.l}</button>`).join('')}</div>`;
+  else if (q.type === 'num') h += `<div class="fields">${q.fields.map((f, i) => `<div class="fld ${i === 0 ? 'on' : ''}" data-a="fld" data-i="${i}">${f ? `<small>${esc(f)}</small>` : ''}<span class="v"></span></div>`).join('')}</div><div class="pad" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-a="key" data-k="${d}">${toAr(d)}</button>`).join('')}<button data-a="key" data-k="bs">⌫</button><button data-a="key" data-k="0">${toAr(0)}</button><button class="ok" data-a="key" data-k="ok">✔</button></div>`;
+  else if (q.type === 'order') h += `<div class="slots ${q.ltr ? 'l' : ''} ${q.wide ? 'wide' : ''}" ${q.ltr ? 'dir="ltr"' : ''}>${q.items.map((_, i) => `<div class="slot" data-drop="s${i}" data-i="${i}"></div>`).join('')}</div><div class="pool ${q.wide ? 'wide' : ''}" data-drop="pool" ${q.ltr ? 'dir="ltr"' : ''}>${q.items.map(it => `<div class="tile" data-tid="${esc(it.k)}" data-a="tile">${esc(it.l)}</div>`).join('')}</div>`;
+  else if (q.type === 'classify') h += `<div class="baskets">${q.baskets.map(b => `<div class="basket" data-drop="b:${b.id}"><b>${esc(b.l)}</b><div class="in"></div></div>`).join('')}</div><div class="pool">${q.items.map((it, i) => `<div class="tile" data-tid="${i}" data-a="tile">${esc(it.w)}</div>`).join('')}</div>`;
+  else if (q.type === 'trace') h += `<canvas id="cv" width="320" height="320" class="cv"></canvas><div class="row"><button class="big" data-a="clr">🧽 مسح</button><button class="big pri" data-a="chk">✔ تم</button></div>`;
+  else if (q.type === 'write' || q.type === 'readtext') h += (q.text ? `<div class="textbox ${q.type === 'readtext' ? 'long' : ''}" id="wtext">${esc(q.text)}</div>` : '') + (q.type === 'write' ? `<canvas id="cv" width="360" height="200" class="cv wide"></canvas><div class="row"><button class="big" data-a="clr">🧽 مسح</button>${q.hideBtn ? '<button class="big" data-a="hide">🙈 إخفاء</button>' : ''}<button class="big" data-a="rev">👁 أرني الإجابة</button></div><div id="revl" class="textbox hid">${esc(q.reveal || '')}</div>` : '');
+  if (q.type === 'write' || q.type === 'readtext' || (q.teach)) h += `<div id="rate" class="rate">${rateHTML(q)}</div>`;
+  return h;
+}
+function rateHTML(q) {
+  if (!ST.teacherOn) return `<button class="big" data-a="unlock">🔒 تقييم المعلم</button><button class="big pri" data-a="skipq">التالي ⬅️</button>`;
+  if (q.type === 'readtext') return `<div class="stepper">عدد الكلمات المقروءة صحيحة: <button data-a="st" data-d="-1">−</button><b id="stv" data-n="${q.words}">${toAr(q.words)}</b><button data-a="st" data-d="1">+</button> / ${toAr(q.words)}</div><button class="big pri" data-a="rate" data-v="stp">✔ تسجيل التقييم</button>`;
+  return `<span class="muted">تقييم المعلم:</span><button class="big good" data-a="rate" data-v="1">✔ أتقن</button><button class="big bad" data-a="rate" data-v="0">✘ يحتاج تدريبًا</button>`;
+}
+function afterQ() {
+  const S = ST.sess, q = S.qs[S.i]; if (!q) return;
+  if (q.type === 'trace' || q.type === 'write') initCanvas(q);
+  if (q.type === 'num') S.q.state = { vals: q.fields.map(() => ''), act: 0 };
+  if (q.type === 'order') S.q.state = { slot: q.items.map(() => null) };
+  if (q.type === 'classify') S.q.state = { wr: 0, left: q.items.length };
+  if (q.say) setTimeout(() => say(q.say), 250);
+}
+function msg(t, c) { const m = $('#msg'); if (m) { m.textContent = t; m.className = 'msg ' + (c || ''); } }
+function shake(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function solved(p, q) {
+  const S = ST.sess; if (S.q.solved) return; S.q.solved = true;
+  const scored = q.teach ? q.teach && S.q.rated : !S.o.T || false;
+  S.res.push({ p, scored: q.teach ? false : !S.o.T, teach: !!q.teach }); sfxOK(); confetti(); msg(pick(['أحسنتَ! 🌟', 'رائع جدًا! 👏', 'ممتاز! ⭐', 'عمل جميل! 🎉']), 'ok');
+  $('#act').innerHTML = `<button class="big pri" data-a="next">${S.i + 1 < S.qs.length ? 'التالي ⬅️' : 'إنهاء ✅'}</button>`;
+}
+function wrongHit(q, el) { const S = ST.sess; S.q.wrong++; sfxNo(); shake(el); msg(S.q.wrong >= 2 ? 'لا بأس، حاول مرة أخرى — ستجد المساعدة بالأسفل 💡' : 'حاول مرة أخرى، أنت تستطيع! 💪', 'no'); }
+
+/* ---------- الإدخال ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, S = ST.sess, q = S && S.qs && S.qs[S.i];
+  if (a === 'home') return go('home');
+  if (a === 'who') return go('who');
+  if (a === 'pick') { ST.sid = t.dataset.id; if (SRV.on) { try { const r = await apiCall('class/' + SRV.code + '/student/' + ST.sid); stu().prog = r.prog; await loadClass(); } catch (e) { toast('تعذّر تحميل نتائجك: ' + e.message); } } return go('home'); }
+  if (a === 'cls') { if (confirm('تغيير الفصل؟')) { SRV.code = null; SRV.token = null; ST.sid = null; ST.teacherOn = false; localStorage.removeItem('yaser.code'); sessionStorage.removeItem('yaser.tok'); DB.students = []; return go('class'); } return; }
+  if (a === 'subj') { ST.subj = t.dataset.k; ST.grade = String(stu().grade || 'all'); return go('subj'); }
+  if (a === 'grade') { ST.grade = t.dataset.k; return go('subj'); }
+  if (a === 'skill') return go('skill', { skill: t.dataset.id });
+  if (a === 'say') return say(t.dataset.t);
+  if (a === 'sayq') return say(q && (q.say || q.prompt));
+  if (a === 'sayslow') return say(q && (q.say || q.prompt), .45);
+  if (a === 'start') return startSession(t.dataset.id);
+  if (a === 'exit') { if (confirm('هل تريد الخروج؟ سيتم إيقاف التدريب الحالي.')) go('skill', { skill: ST.sess.sk.id }); return; }
+  if (a === 'settings') return settings();
+  if (a === 'teacher') return teacherEntry();
+  if (a === 'mem') return startMem(t.dataset.id);
+  if (a === 'ws') { ST.wsSkill = t.dataset.id; return go('teacher-ws'); }
+  if (!q) return;
+  if (a === 'opt') { const i = +t.dataset.i; if (S.q.solved) return; if (i === q.ans) { t.classList.add('right'); solved(S.q.wrong ? 0 : 1, q); } else { t.classList.add('wrong'); wrongHit(q, t); if (S.q.wrong >= 2) $$('.opt')[q.ans].classList.add('hint'); } return; }
+  if (a === 'fld') { S.q.state.act = +t.dataset.i; $$('.fld').forEach((f, j) => f.classList.toggle('on', j === S.q.state.act)); return; }
+  if (a === 'key') return keypad(t.dataset.k, q);
+  if (a === 'tile') return tileTap(t, q);
+  if (a === 'clr') return clearCv();
+  if (a === 'chk') return checkTrace(q);
+  if (a === 'hide') { const w = $('#wtext'); if (w) w.style.visibility = 'hidden'; return; }
+  if (a === 'rev') { $('#revl').classList.toggle('hid'); return; }
+  if (a === 'unlock') return unlockTeacher(() => { $('#rate').innerHTML = rateHTML(q); });
+  if (a === 'skipq') { S.res.push({ p: 0, scored: false, teach: true }); return nextQ(); }
+  if (a === 'st') { const b = $('#stv'), mx = +b.dataset.n; let v = Math.max(0, Math.min(mx, (+b.dataset.v || mx) + +t.dataset.d)); b.dataset.v = v; b.textContent = toAr(v); return; }
+  if (a === 'rate') { let p = t.dataset.v === 'stp' ? ((+$('#stv').dataset.v || +$('#stv').dataset.n) / q.words) : +t.dataset.v; S.res.push({ p, scored: true, teach: true }); sfxOK(); return nextQ(); }
+  if (a === 'next') return nextQ();
+  if (a === 'again') return startSession(ST.sess.oid);
+});
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function nextQ() { const S = ST.sess; if (S.i + 1 < S.qs.length) { S.i++; render(); } else finish(); }
+function keypad(k, q) {
+  const S = ST.sess, st = S.q.state;
+  if (k === 'bs') st.vals[st.act] = st.vals[st.act].slice(0, -1);
+  else if (k === 'ok') { if (st.vals.some(v => v === '')) { if (st.vals.length > 1 && st.act < st.vals.length - 1) { st.act++; } else msg('اكتب الجواب أولًا', 'no'); updFields(); return; } const ok = st.vals.every((v, i) => +v === q.ans[i]); if (ok) { solved(S.q.wrong ? 0 : 1, q); } else { wrongHit(q, $('.fields')); st.vals = st.vals.map(() => ''); st.act = 0; if (S.q.wrong >= 3) msg('الجواب الصحيح: ' + q.ans.map(toAr).join(' / ') + ' — اكتبه وحاول 💡', 'no'); } }
+  else if (st.vals[st.act].length < 6) st.vals[st.act] += k;
+  updFields();
+}
+function updFields() { const st = ST.sess.q.state; $$('.fld').forEach((f, i) => { f.querySelector('.v').textContent = toAr(st.vals[i] || ''); f.classList.toggle('on', i === st.act); }); }
+
+/* سحب وإفلات + نقر */
+let SEL = null;
+function tileTap(t, q) {
+  const S = ST.sess; if (S.q.solved) return;
+  if (q.type === 'order') {
+    const st = S.q.state, k = t.dataset.tid;
+    const si = st.slot.findIndex(x => x === k + '');
+    if (si >= 0) { st.slot[si] = null; paintOrder(q); return; }
+    const free = st.slot.findIndex(x => x == null); if (free >= 0) { st.slot[free] = k + ''; paintOrder(q); }
+  } else { $$('.tile.sel').forEach(x => x.classList.remove('sel')); t.classList.add('sel'); SEL = t; msg('الآن اضغط على المكان الصحيح', ''); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('.basket'); if (b && SEL && ST.sess) { dropClassify(SEL, b); } });
+function paintOrder(q) {
+  const S = ST.sess, st = S.q.state;
+  $$('.slot').forEach((s, i) => { const k = st.slot[i]; const it = q.items.find(x => String(x.k) === k); s.textContent = it ? it.l : ''; s.classList.toggle('full', !!it); });
+  $$('.pool .tile').forEach(t => t.classList.toggle('used', st.slot.includes(t.dataset.tid)));
+  if (st.slot.every(x => x != null)) {
+    const ok = st.slot.every((k, i) => String(q.ans[i]) === k);
+    if (ok) { $$('.slot').forEach(s => s.classList.add('right')); solved(S.q.wrong ? 0 : 1, q); }
+    else { wrongHit(q, $('.slots')); setTimeout(() => { st.slot = st.slot.map(() => null); paintOrder(q); }, 700); }
+  }
+}
+function dropClassify(tile, basket) {
+  const S = ST.sess, q = S.qs[S.i]; if (!q || q.type !== 'classify' || S.q.solved) return; const it = q.items[+tile.dataset.tid], bid = basket.dataset.drop.slice(2), st = S.q.state;
+  if (it.c === bid) { tile.classList.remove('sel'); basket.querySelector('.in').appendChild(tile); tile.classList.add('placed'); tile.dataset.a = ''; st.left--; SEL = null; tone(660, .15); msg('', ''); if (!st.left) solved(Math.max(0, 1 - st.wr / q.items.length), q); }
+  else { st.wr++; S.q.wrong++; sfxNo(); shake(tile); tile.classList.remove('sel'); SEL = null; msg('ليس هنا، جرّب مكانًا آخر 🙂', 'no'); }
+}
+/* سحب بمؤشر */
+let DRAG = null;
+document.addEventListener('pointerdown', e => { const t = e.target.closest('.tile'); if (!t || t.classList.contains('placed')) return; DRAG = { t, x: e.clientX, y: e.clientY, g: null }; });
+document.addEventListener('pointermove', e => { if (!DRAG) return; if (!DRAG.g && Math.hypot(e.clientX - DRAG.x, e.clientY - DRAG.y) > 8) { const g = DRAG.t.cloneNode(true); g.classList.add('ghost'); document.body.appendChild(g); DRAG.g = g; DRAG.t.classList.add('dragging'); } if (DRAG.g) { DRAG.g.style.left = e.clientX + 'px'; DRAG.g.style.top = e.clientY + 'px'; e.preventDefault(); } }, { passive: false });
+document.addEventListener('pointerup', e => {
+  if (!DRAG) return; const d = DRAG; DRAG = null; if (!d.g) return; d.g.remove(); d.t.classList.remove('dragging'); d.moved = true; window._lastDrag = Date.now();
+  const tg = document.elementFromPoint(e.clientX, e.clientY); const dz = tg && tg.closest('[data-drop]'); if (!dz) return; const S = ST.sess, q = S && S.qs[S.i]; if (!q) return;
+  if (q.type === 'classify' && dz.dataset.drop.startsWith('b:')) dropClassify(d.t, dz);
+  else if (q.type === 'order') { const st = S.q.state, k = d.t.dataset.tid; const si = st.slot.indexOf(k); if (si >= 0) st.slot[si] = null; if (dz.classList.contains('slot')) { const i = +dz.dataset.i; st.slot[i] = k; } else if (dz.dataset.drop === 'pool') { } paintOrder(q); }
+});
+document.addEventListener('click', e => { if (window._lastDrag && Date.now() - window._lastDrag < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- لوحة الرسم / التتبع ---------- */
+let CV = null;
+function initCanvas(q) {
+  const c = $('#cv'); if (!c) return; const ctx = c.getContext('2d'); CV = { c, ctx, d: false, strokes: 0, q };
+  const draw = () => { ctx.clearRect(0, 0, c.width, c.height); if (q.type === 'trace') { ctx.font = 'bold 230px Tahoma,"Segoe UI",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#d3dde2'; ctx.direction = 'rtl'; ctx.fillText(q.glyph, c.width / 2, c.height / 2 + 10); } else { ctx.strokeStyle = '#e1e8ea'; ctx.lineWidth = 1; for (let y = 50; y < c.height; y += 50) { ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(c.width - 10, y); ctx.stroke(); } } ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
+  CV.redraw = draw; draw();
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.style.touchAction = 'none';
+  c.onpointerdown = e => { CV.d = true; CV.strokes++; const [x, y] = pos(e); ctx.strokeStyle = '#25566a'; ctx.lineWidth = q.type === 'trace' ? 16 : 5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!CV.d) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); };
+  c.onpointerup = () => { CV.d = false; };
+}
+function clearCv() { if (CV) { CV.strokes = 0; CV.redraw(); } }
+function checkTrace(q) {
+  const S = ST.sess; if (!CV || !CV.strokes) { msg('ارسم فوق الحرف أولًا ✏️', 'no'); return; }
+  const w = 160, mk = () => { const o = document.createElement('canvas'); o.width = w; o.height = w; return o; };
+  const g = mk(), gx = g.getContext('2d'); gx.font = 'bold 115px Tahoma,"Segoe UI",Arial,sans-serif'; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.direction = 'rtl'; gx.fillText(q.glyph, w / 2, w / 2 + 5);
+  // الحبر فقط: أعد رسم الخطوط من الكانفس الأصلي بدون النص الإرشادي
+  const ink = mk(), ix = ink.getContext('2d'); const tmp = document.createElement('canvas'); tmp.width = CV.c.width; tmp.height = CV.c.height; const tx = tmp.getContext('2d'); tx.drawImage(CV.c, 0, 0);
+  const id = tx.getImageData(0, 0, tmp.width, tmp.height); const sm = mk().getContext('2d'); const ci = ix.createImageData(w, w);
+  for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const sx = Math.floor(x * tmp.width / w), sy = Math.floor(y * tmp.height / w), k = (sy * tmp.width + sx) * 4, r = id.data[k], gg = id.data[k + 1], b = id.data[k + 2], a = id.data[k + 3]; const isInk = a > 100 && r < 90 && b > 80 && b < 140 && gg < 130; const o = (y * w + x) * 4; ci.data[o + 3] = isInk ? 255 : 0; }
+  ix.putImageData(ci, 0, 0); const gd = gx.getImageData(0, 0, w, w).data, cd = ci.data; let gp = 0, hit = 0, inkc = 0, inGlyphInk = 0;
+  const R = 6; const near = (arr, x, y) => { for (let dy = -R; dy <= R; dy += 2) for (let dx = -R; dx <= R; dx += 2) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < w && yy < w && arr[(yy * w + xx) * 4 + 3] > 100) return true; } return false; };
+  for (let y = 0; y < w; y += 2) for (let x = 0; x < w; x += 2) { const isG = gd[(y * w + x) * 4 + 3] > 100, isI = cd[(y * w + x) * 4 + 3] > 100; if (isG) { gp++; if (near(cd, x, y)) hit++; } if (isI) { inkc++; if (near(gd, x, y)) inGlyphInk++; } }
+  const cov = gp ? hit / gp : 0, prec = inkc ? inGlyphInk / inkc : 0;
+  if (cov >= .55 && prec >= .5) { solved(1, q); }
+  else { sfxNo(); msg(cov < .55 ? 'تتبّع الحرف كاملًا بإصبعك فوق الخط الرمادي ✏️' : 'حاول أن تبقى فوق الخط الرمادي 🙂', 'no'); }
+}
+
+/* ---------- النتيجة ---------- */
+function finish() {
+  const S = ST.sess, o = S.o, scoredRes = S.res.filter(r => r.scored || r.teach && r.scored !== false);
+  const use = o.T ? S.res.filter(r => r.teach && r.scored) : S.res.filter(r => r.scored);
+  const pct = use.length ? Math.round(100 * use.reduce((a, r) => a + r.p, 0) / use.length) : null;
+  const st = stu(); st.prog = st.prog || {}; const p = st.prog[o.id] = st.prog[o.id] || { a: [], best: null, ok: false };
+  p.a.push({ t: Date.now(), p: pct, n: use.length, te: !!(o.T && pct != null) }); if (p.a.length > 60) p.a.shift();
+  if (pct != null && (p.best == null || pct > p.best)) p.best = pct;
+  const mastered = pct != null && pct >= o.m; if (mastered && !p.ok) { p.ok = true; p.at = Date.now(); }
+  save(); if (SRV.on) pushProg(st.id, o.id, p.a[p.a.length - 1], p.ok); S.pct = pct; S.mastered = mastered; S.firstOk = mastered && !p.__seen; go('res'); sfxWin(); confetti();
+}
+function nextObj() { const S = ST.sess, objs = S.sk.objs.filter(o => !o.hidden); const i = objs.findIndex(o => o.id === S.oid); return objs[i + 1]; }
+function viewRes() {
+  const S = ST.sess, o = S.o, nx = nextObj();
+  const stars = S.pct == null ? 3 : S.pct >= o.m ? 3 : S.pct >= o.m - 25 ? 2 : 1;
+  const m = S.pct == null ? 'أحسنتَ التدريب! سيقيّم المعلم هذا الهدف ✨' : S.mastered ? 'مبروك! أتقنتَ هذا الهدف 🏆' : 'تدريب جميل! جرّب مرة أخرى لتصل إلى نسبة الإتقان 💪';
+  setTimeout(() => say(m.replace(/[🏆✨💪]/g, '')), 500);
+  return `<section class="card center"><div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">⭐</span>`).join('')}</div><h1>${m}</h1>${S.pct != null ? `<div class="bignum">${toAr(S.pct)}٪</div><p class="muted">نسبة الإتقان المطلوبة ${toAr(o.m)}٪ — ${o.T ? 'بتقييم المعلم' : 'تلقائي'}</p>` : '<p class="muted">لم يُسجَّل تقييم المعلم في هذه الجلسة، لذلك لم تُحتسب نسبة.</p>'}<p class="muted">لا عقوبة على الأخطاء — يمكنك التدرّب كما تشاء.</p><div class="row"><button class="big pri" data-a="again">🔁 تدريب جديد</button>${nx ? `<button class="big" data-a="start" data-id="${nx.id}">الهدف التالي ⬅️</button>` : ''}<button class="big" data-a="skill" data-id="${S.sk.id}">رجوع للمهارة</button></div></section>`;
+}
+
+/* ---------- لعبة الذاكرة ---------- */
+function startMem(skid) {
+  const sk = skillById(skid), g = sk.objs[0].gen; let pairs = [];
+  if (g.startsWith('letter')) { const L = shuffle(sk.objs.flatMap(o => o.p.letters || [])).slice(0, 6); pairs = L.map(c => [c, BANK.letterEx[c][1] + ' ' + BANK.letterEx[c][0]]); }
+  else { const mx = sk.objs.reduce((a, o) => Math.max(a, o.p.max || 10), 10); pairs = shuffle(Array.from({ length: Math.min(mx, 20) }, (_, i) => i + 1)).slice(0, 6).map(n => [toAr(n), '🍎'.repeat(Math.min(n, 10))]); }
+  const cards = shuffle(pairs.flatMap(([a, b], i) => [{ id: i, t: a, k: 'a' }, { id: i, t: b, k: 'b' }]));
+  ST.mem = { sk, cards, open: [], done: 0, tries: 0, total: pairs.length }; go('mem');
+}
+function viewMem() { const M = ST.mem; return `<section><div class="bar"><button class="ib" data-a="skill" data-id="${M.sk.id}">➡️</button><h2>🧩 لعبة الذاكرة</h2></div><p class="muted">اقلب بطاقتين وابحث عن الزوج المتطابق. لا يوجد وقت محدّد.</p><div class="mem">${M.cards.map((c, i) => `<button class="mc" data-i="${i}"><span class="f">❓</span><span class="b">${c.t}</span></button>`).join('')}</div><p id="mm" class="msg"></p></section>`; }
+function afterMem() { $$('.mc').forEach(b => b.onclick = () => { const M = ST.mem, i = +b.dataset.i; if (b.classList.contains('open') || M.open.length >= 2) return; b.classList.add('open'); M.open.push(i); const c = M.cards[i]; if (c.k === 'a') say(c.t.replace(/[٠-٩]/g, d => AR.indexOf(d))); if (M.open.length === 2) { M.tries++; const [x, y] = M.open; if (M.cards[x].id === M.cards[y].id) { M.done++; M.open = []; tone(660, .15); $$('.mc')[x].classList.add('match'); $$('.mc')[y].classList.add('match'); if (M.done === M.total) { sfxWin(); confetti(); $('#mm').textContent = 'أحسنتَ! أكملتَ اللعبة 🎉'; } } else setTimeout(() => { $$('.mc')[x].classList.remove('open'); $$('.mc')[y].classList.remove('open'); M.open = []; }, 900); } }); }
+
+/* ---------- الإعدادات والمعلم ---------- */
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="mbox">${html}<button class="big" data-close>إغلاق</button></div>`; m.onclick = e => { if (e.target === m || e.target.dataset.close != null) m.remove(); }; document.body.appendChild(m); return m; }
+function settings() {
+  const vs = ('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(x => /^ar/i.test(x.lang));
+  const m = modal(`<h2>⚙️ الإعدادات</h2><label>سرعة القراءة الصوتية <input type="range" min=".4" max="1.1" step=".05" value="${DB.settings.rate}" id="rt"></label><label>الصوت <select id="vc">${vs.length ? vs.map(v => `<option value="${esc(v.voiceURI)}" ${VOICE && VOICE.voiceURI === v.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option>لا يوجد صوت عربي</option>'}</select></label><label><input type="checkbox" id="tk" ${DB.settings.tashkeel ? 'checked' : ''}> نطق الجمل الطويلة بالتشكيل أيضًا (الحروف والكلمات القصيرة تُنطق دائمًا بتشكيلها)</label><label><input type="checkbox" id="snd" ${DB.settings.sound ? 'checked' : ''}> المؤثرات الصوتية</label><button class="big" id="tt">🔊 جرّب الصوت</button><p class="muted">${HAS_AR ? 'الصوت الحالي: ' + esc(VOICE.name) : 'لم يُعثر على صوت عربي في هذا الجهاز'}<br>للحصول على صوت أوضح على الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم نزّل صوتًا بجودة Enhanced.</p>`);
+  $('#rt', m).oninput = e => { DB.settings.rate = +e.target.value; save(); }; $('#snd', m).onchange = e => { DB.settings.sound = e.target.checked; save(); };
+  $('#tk', m).onchange = e => { DB.settings.tashkeel = e.target.checked; save(); }; if ($('#vc', m)) $('#vc', m).onchange = e => { DB.settings.voice = e.target.value; save(); loadVoices(); say('حَرْفُ الْبَاءِ، كَمَا فِي بَطَّة'); };
+  $('#tt', m).onclick = () => say('مَرْحَبًا بِكَ فِي مِنَصَّةِ يَسِيرٍ التَّعْلِيمِيَّةِ. حَرْفُ الْمِيمِ، كَمَا فِي مَوْز');
+}
+function pinPrompt(title, cb) {
+  const m = modal(`<h2>${title}</h2><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="رمز المعلم (أرقام)" autofocus><button class="big pri" id="okp">تأكيد</button><p id="pe" class="warn"></p>`);
+  $('#okp', m).onclick = async () => { const v = $('#pin', m).value; if (v.length < 4) { $('#pe', m).textContent = 'الرمز 4 أرقام على الأقل'; return; } const r = await cb(v); if (r === false) $('#pe', m).textContent = 'رمز غير صحيح'; else m.remove(); };
+}
+function unlockTeacher(done) {
+  if (ST.teacherOn) return done && done();
+  if (SRV.on) return pinPrompt('رمز المعلم', async v => { try { const r = await apiCall('login', { method: 'POST', body: { code: SRV.code, pin: v } }); SRV.token = r.token; sessionStorage.setItem('yaser.tok', r.token); ST.teacherOn = true; await refreshAll(); done && done(); } catch (er) { return false; } });
+  if (!DB.teacher.h) return pinPrompt('إنشاء رمز المعلم (لأول مرة)', async v => { DB.teacher.h = await hash(v); save(); ST.teacherOn = true; done && done(); });
+  pinPrompt('رمز المعلم', async v => { if (await hash(v) !== DB.teacher.h) return false; ST.teacherOn = true; done && done(); });
+}
+function teacherEntry() { unlockTeacher(() => go('teacher')); }
+
+/* ---------- لوحة المعلم ---------- */
+function ago(t) { if (!t) return '—'; const d = Math.floor((Date.now() - t) / 864e5); return d === 0 ? 'اليوم' : d === 1 ? 'أمس' : `منذ ${toAr(d)} يوم`; }
+function viewTeacher() {
+  const tabs = [['students', '👥 الطلاب'], ['skills', '🧩 المهارات'], ['vocab', '📘 مفردات الكتاب'], ['ws', '🖨️ أوراق العمل'], ['data', '💾 البيانات'], ['notes', '📝 ملاحظات']];
+  return `<section><div class="bar"><button class="ib" data-a="home">➡️</button><h2>لوحة المعلم</h2><button class="chip" data-t="out">🔓 خروج المعلم</button></div><div class="chips">${tabs.map(([k, l]) => `<button class="chip ${ST.tab === k ? 'on' : ''}" data-t="tab" data-k="${k}">${l}</button>`).join('')}</div><div id="tp">${tabHTML()}</div></section>`;
+}
+function tabHTML() { return ({ students: tStudents, skills: tSkills, vocab: tVocab, ws: tWs, data: tData, notes: tNotes })[ST.tab](); }
+function tStudents() {
+  if (ST.tsid) { const s = DB.students.find(x => x.id === ST.tsid); if (s) return tStudent(s); }
+  const sk = allSkills(); const tot = sk.reduce((a, x) => a + x.objs.filter(o => !o.hidden).length, 0);
+  return `<form data-f="addstu" class="row card"><input name="n" placeholder="اسم مستعار أو رمز الطالب" required maxlength="20"><select name="g">${Object.entries(allGrades()).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="big pri">➕ إضافة طالب</button></form>
+  ${SRV.on ? '<button class="chip" data-t="refresh">🔄 تحديث النتائج</button>' : ''}<table class="tbl"><tr><th>الطالب</th><th>الصف</th><th>الأهداف المتقنة</th><th>آخر نشاط</th><th></th></tr>${DB.students.map(s => { const ok = Object.values(s.prog || {}).filter(p => p.ok).length; const last = Math.max(0, ...Object.values(s.prog || {}).map(p => p.a.length ? p.a[p.a.length - 1].t : 0)); return `<tr><td>${s.av || '🙂'} ${esc(s.name)}</td><td>${esc(allGrades()[s.grade] || '')}</td><td>${toAr(ok)} / ${toAr(tot)}</td><td>${ago(last)}</td><td><button class="chip" data-t="stu" data-id="${s.id}">تفاصيل</button></td></tr>`; }).join('') || '<tr><td colspan=5>لا يوجد طلاب</td></tr>'}</table>`;
+}
+function tStudent(s) {
+  return `<div class="row between"><button class="chip" data-t="stu" data-id="">➡️ رجوع</button><h3>${esc(s.name)}</h3><button class="chip bad" data-t="delstu" data-id="${s.id}">حذف الطالب</button></div>
+  <label>الصف <select data-t="setg" data-id="${s.id}">${Object.entries(allGrades()).map(([k, v]) => `<option value="${k}" ${String(s.grade) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+  ${allSkills().map(x => { const rows = x.objs.filter(o => !o.hidden).map(o => { const p = (s.prog || {})[o.id], st = status(s.id, o), [lb, col] = STL[st]; return `<tr><td class="ot2">${esc(o.t)}</td><td><span class="tag" style="background:${col}">${lb}</span></td><td>${p ? toAr(p.a.length) : '—'}</td><td>${p && p.best != null ? toAr(p.best) + '٪' : '—'}</td><td>${toAr(o.m)}٪</td><td><button class="chip" data-t="man" data-sid="${s.id}" data-o="${o.id}">${p && p.ok ? 'إلغاء الإتقان' : 'اعتماد الإتقان'}</button></td></tr>`; }).join(''); return rows ? `<details><summary>${esc(allGrades()[x.g] || '')} — ${esc(x.title)} (${toAr(skillProg(s.id, x).ok)}/${toAr(skillProg(s.id, x).n)})</summary><table class="tbl"><tr><th>الهدف</th><th>الحالة</th><th>محاولات</th><th>أفضل</th><th>مطلوب</th><th></th></tr>${rows}</table></details>` : ''; }).join('')}<button class="big" data-t="rep" data-id="${s.id}">🖨️ طباعة تقرير الطالب</button>`;
+}
+function tSkills() {
+  const subs = allSubjects(), gr = allGrades();
+  return `<div class="card"><h3>تعديل الأهداف (نسبة الإتقان / الإخفاء)</h3>${allSkills().map(x => `<details><summary>${esc(gr[x.g] || '')} — ${esc(x.title)}</summary>${x.objs.map(o => `<div class="row eo"><span class="ot2">${esc(o.t)}</span><label>الإتقان ٪ <input type="number" min="10" max="100" step="5" value="${o.m}" data-t="ovm" data-o="${o.id}"></label><label><input type="checkbox" data-t="ovh" data-o="${o.id}" ${o.hidden ? 'checked' : ''}> إخفاء</label></div>`).join('')}</details>`).join('')}</div>
+  <form class="card" data-f="addskill"><h3>➕ إضافة مهارة جديدة</h3><div class="row"><select name="s">${Object.entries(subs).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('')}</select><select name="g">${Object.entries(gr).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></div><input name="title" placeholder="عنوان المهارة" required><textarea name="obj" placeholder="نص الهدف التدريبي" required></textarea><div class="row"><label>نسبة الإتقان ٪ <input name="m" type="number" value="80" min="10" max="100"></label><select name="mode"><option value="pick">اسمع واختر (تلقائي)</option><option value="teacher">قراءة/كتابة بتقييم المعلم</option></select></div><textarea name="items" placeholder="الكلمات أو الجمل (واحدة في كل سطر، ويفضل مشكولة)" required></textarea><button class="big pri">حفظ المهارة</button></form>
+  <form class="card" data-f="addsubj"><h3>➕ إضافة مادة أو صف (للتوسّع)</h3><div class="row"><input name="sn" placeholder="اسم مادة جديدة (مثال: علوم)"><input name="si" placeholder="رمز تعبيري 🔬" maxlength="2"></div><div class="row"><input name="gn" placeholder="اسم صف جديد (مثال: الصف الرابع)"></div><button class="big">إضافة</button></form>`;
+}
+const VK = [['vowel:fa', 'كلمات الفتحة والمد بالألف'], ['vowel:da', 'كلمات الضمة والمد بالواو'], ['vowel:ki', 'كلمات الكسرة والمد بالياء'], ['tan', 'كلمات التنوين (الكلمة دون تنوين)'], ['sun', 'كلمات ال الشمسية'], ['moon', 'كلمات ال القمرية'], ['shadda', 'كلمات فيها تشديد'], ['taa:tie', 'تاء مربوطة'], ['taa:open', 'تاء مفتوحة'], ['taa:haa', 'هاء'], ['sentences', 'جمل الكتاب (للترتيب والنسخ)'], ['texts', 'نصوص القراءة'], ['hamza:first', 'همزة أول الكلمة'], ['hamza:mid', 'همزة وسط الكلمة'], ['hamza:last', 'همزة آخر الكلمة']];
+function tVocab() {
+  const k = ST.vk || VK[0][0], cur = CUSTOM.words[k] || [];
+  return `<div class="card"><h3>مفردات الكتاب المقرر</h3><p class="muted">أضف كلمات/نصوص الكتاب (مشكولة) لتظهر في الأنشطة بدل الكلمات البديلة. اترك الحقل فارغًا للعودة للمحتوى الافتراضي.</p><select data-t="vk">${VK.map(([a, b]) => `<option value="${a}" ${a === k ? 'selected' : ''}>${b}</option>`).join('')}</select><textarea id="vt" rows="8" placeholder="عنصر في كل سطر">${esc(cur.join('\n'))}</textarea><button class="big pri" data-t="savev" data-k="${k}">حفظ</button></div>`;
+}
+function tWs() {
+  const sel = ST.wsSkill || SKILLS[0].id; const sk = skillById(sel);
+  return `<div class="card"><h3>أوراق عمل قابلة للطباعة</h3><div class="row"><select data-t="wsk">${allSkills().map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(allGrades()[x.g] || '')} — ${esc(x.title)}</option>`).join('')}</select><select id="wso">${sk.objs.map((o, i) => `<option value="${o.id}">هدف ${toAr(i + 1)}</option>`).join('')}</select><input id="wsn" type="number" value="10" min="4" max="20" style="width:80px"></div><label><input type="checkbox" id="wsa"> إظهار مفتاح الإجابات</label><button class="big pri" data-t="mkws">إنشاء الورقة</button></div>`;
+}
+function tData() {
+  if (SRV.on) return `<div class="card"><h3>الفصل ${SRV.code}</h3><p>نتائج الطلاب تُحفظ على الخادم وتظهر لك من أي جهاز بعد إدخال رمز الفصل ورمز المعلم. لا تُدخل أسماء كاملة — استخدم أسماء مستعارة أو رموزًا. رمز المعلم يُخزَّن مشفَّرًا (scrypt) ولا يمكن استرجاعه.</p><div class="row"><button class="big" data-t="srvexp">⬇️ تصدير بيانات الفصل</button><button class="big" data-t="chpin">🔑 تغيير رمز المعلم</button><button class="big" data-t="refresh">🔄 تحديث النتائج</button></div></div>`;
+  return `<div class="card"><h3>حفظ النتائج وخصوصية الطلاب</h3><p>تُحفظ نتائج الطلاب <b>على هذا الجهاز فقط</b> ولا تُرسل إلى أي خادم. لا تُدخل أسماء كاملة — استخدم رموزًا أو أسماء مستعارة. رمز المعلم مخزَّن مشفَّرًا (SHA-256).</p><div class="row"><button class="big" data-t="exp">⬇️ تصدير نسخة احتياطية</button><label class="big filebtn">⬆️ استيراد نسخة<input type="file" accept=".json" data-t="imp" hidden></label></div><div class="row"><button class="big" data-t="chpin">🔑 تغيير رمز المعلم</button><button class="big bad" data-t="wipe">🗑️ مسح كل البيانات</button></div></div>`;
+}
+function tNotes() { return `<div class="card"><h3>ما لم يُقرأ أو يحتاج تأكيدًا من ملفات الخطط</h3><ul>${UNREAD_NOTES.map(n => `<li>${esc(n)}</li>`).join('')}</ul><h3>حدود هذه النسخة</h3><ul><li>الصوت يعتمد على مُركِّب الكلام (TTS) في الجهاز؛ جودة النطق العربي والتشكيل تختلف بين الأجهزة ولا توجد تسجيلات بشرية.</li><li>التخزين محلي لكل جهاز؛ لا مزامنة بين أجهزة المعلم والطلاب (يلزم خادم لذلك).</li><li>تقييم القراءة الشفهية والكتابة اليدوية يتم يدويًا من المعلم؛ تتبّع الحروف يُقيَّم تلقائيًا تقريبيًا فقط.</li><li>اتجاه خط الأعداد وترتيب الأعداد من اليسار إلى اليمين — يمكن تغييره بحسب كتاب الطالبة.</li><li>النصوص والمفردات الافتراضية عامة وغير مأخوذة من الكتاب المقرر.</li></ul></div>`; }
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); const d = Object.fromEntries(new FormData(f));
+  if (f.dataset.f === 'joinclass') { const c = d.c.trim().toUpperCase(); try { await apiCall('class/' + c); SRV.code = c; localStorage.setItem('yaser.code', c); await loadClass(); return go('who'); } catch (er) { return toast(er.message); } }
+  if (f.dataset.f === 'mkclass') { try { const r = await apiCall('class', { method: 'POST', body: { pin: d.p } }); SRV.code = r.code; SRV.token = r.token; sessionStorage.setItem('yaser.tok', r.token); localStorage.setItem('yaser.code', r.code); ST.teacherOn = true; await loadClass(); alert('تم إنشاء الفصل.\nرمز الفصل: ' + r.code + '\nشاركيه مع الطالبات، واحتفظي برمز المعلم سرًّا.'); return go('who'); } catch (er) { return toast(er.message); } }
+  if (f.dataset.f === 'addstu') {
+    const av = pick(['🦁', '🐼', '🦊', '🐢', '🦋', '🐬', '🦉', '🐰']);
+    if (SRV.on) { if (!ST.teacherOn) return toast('إضافة الطلاب للمعلمة فقط'); try { const r = await apiCall('class/' + SRV.code + '/students', { method: 'POST', body: { name: d.n.trim(), grade: d.g, av } }); r.prog = {}; DB.students.push(r); if (ST.view === 'who') { ST.sid = r.id; return go('home'); } return refreshT(); } catch (er) { return toast(er.message); } }
+    const s = { id: 's' + Date.now().toString(36), name: d.n.trim(), grade: d.g, av, prog: {} }; DB.students.push(s); save(); if (ST.view === 'who') ST.sid = s.id; return ST.view === 'who' ? go('home') : refreshT();
+  }
+  if (f.dataset.f === 'addskill') { const id = 'c' + Date.now().toString(36), items = d.items.split('\n').map(x => x.trim()).filter(Boolean); DB.custom.skills.push({ id, g: d.g, s: d.s, title: d.title, long: LONG[d.s] || '', vis: d.mode === 'teacher' ? 'write' : 'read', objs: [{ id: id + '.1', t: d.obj, m: +d.m || 80, gen: 'customWords', p: { items, mode: d.mode }, T: d.mode === 'teacher' }] }); save(); toast('تمت إضافة المهارة'); return refreshT(); }
+  if (f.dataset.f === 'addsubj') { if (d.sn) DB.custom.subjects['x' + Date.now().toString(36)] = { name: d.sn, icon: d.si || '📘', color: '#5a6fa5' }; if (d.gn) DB.custom.grades[String(4 + Object.keys(DB.custom.grades).length)] = d.gn; save(); toast('تمت الإضافة'); return refreshT(); }
+});
+function refreshT() { if (ST.view === 'teacher') render(); }
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-t]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return; const a = t.dataset.t;
+  if (a === 'tab') { ST.tab = t.dataset.k; ST.tsid = null; if (SRV.on && ST.tab === 'students') await refreshAll(); return render(); }
+  if (a === 'refresh') { await refreshAll(); toast('تم التحديث'); return render(); }
+  if (a === 'out') { ST.teacherOn = false; SRV.token = null; sessionStorage.removeItem('yaser.tok'); return go('home'); }
+  if (a === 'stu') { ST.tsid = t.dataset.id || null; return render(); }
+  if (a === 'delstu') { if (confirm('حذف الطالب ونتائجه نهائيًا؟')) { if (SRV.on) await apiCall('class/' + SRV.code + '/students/' + t.dataset.id, { method: 'DELETE' }).catch(er => toast(er.message)); DB.students = DB.students.filter(s => s.id !== t.dataset.id); if (ST.sid === t.dataset.id) ST.sid = null; ST.tsid = null; save(); render(); } return; }
+  if (a === 'man') { const s = DB.students.find(x => x.id === t.dataset.sid); s.prog = s.prog || {}; const p = s.prog[t.dataset.o] = s.prog[t.dataset.o] || { a: [], best: null, ok: false }; p.ok = !p.ok; if (p.ok) { p.a.push({ t: Date.now(), p: p.best, n: 0, te: true, manual: true }); } save(); if (SRV.on) apiCall('class/' + SRV.code + '/manual', { method: 'POST', body: { sid: s.id, oid: t.dataset.o, ok: p.ok } }).catch(er => toast(er.message)); return render(); }
+  if (a === 'savev') { const k = t.dataset.k; let v = $('#vt').value.split('\n').map(x => x.trim()).filter(Boolean); if (v.length) CUSTOM.words[k] = v; else delete CUSTOM.words[k]; save(); toast('تم الحفظ'); return; }
+  if (a === 'mkws') { ST.wsOpt = { o: $('#wso').value, n: +$('#wsn').value || 10, ans: $('#wsa').checked }; return go('print'); }
+  if (a === 'rep') { ST.wsOpt = { rep: t.dataset.id }; return go('print'); }
+  if (a === 'exp') { const b = new Blob([JSON.stringify(DB)], { type: 'application/json' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = 'yaser-backup-' + new Date().toISOString().slice(0, 10) + '.json'; l.click(); return; }
+  if (a === 'chpin' && SRV.on) { const o = prompt('رمز المعلم الحالي'); const n = o && prompt('الرمز الجديد (4 إلى 8 أرقام)'); if (n) { try { const r = await apiCall('class/' + SRV.code + '/pin', { method: 'POST', body: { old: o, new: n } }); SRV.token = r.token; sessionStorage.setItem('yaser.tok', r.token); toast('تم تغيير الرمز'); } catch (er) { toast(er.message); } } return; }
+  if (a === 'srvexp') { try { const r = await apiCall('class/' + SRV.code + '/export'); const b = new Blob([JSON.stringify(r)], { type: 'application/json' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = 'yaser-class-' + SRV.code + '.json'; l.click(); } catch (er) { toast(er.message); } return; }
+  if (a === 'chpin') { return pinPrompt('رمز المعلم الجديد', async v => { DB.teacher.h = await hash(v); save(); toast('تم تغيير الرمز'); }); }
+  if (a === 'wipe') { if (confirm('سيتم مسح كل بيانات المنصة من هذا الجهاز. متأكد؟')) { localStorage.removeItem(KEY); location.reload(); } return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.dataset || !t.dataset.t) return; const a = t.dataset.t;
+  if (a === 'ovm') { const ov = DB.custom.overrides[t.dataset.o] = DB.custom.overrides[t.dataset.o] || {}; ov.m = Math.max(10, Math.min(100, +t.value)); save(); }
+  if (a === 'ovh') { const ov = DB.custom.overrides[t.dataset.o] = DB.custom.overrides[t.dataset.o] || {}; ov.hidden = t.checked; save(); }
+  if (a === 'vk') { ST.vk = t.value; render(); }
+  if (a === 'wsk') { ST.wsSkill = t.value; render(); }
+  if (a === 'setg') { DB.students.find(s => s.id === t.dataset.id).grade = t.value; save(); if (SRV.on) apiCall('class/' + SRV.code + '/students/' + t.dataset.id, { method: 'PATCH', body: { grade: t.value } }).catch(er => toast(er.message)); }
+  if (a === 'imp') { const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.v || !Array.isArray(d.students)) throw 0; DB = Object.assign(DB, d); CUSTOM = DB.custom; save(); toast('تم الاستيراد'); render(); } catch (e) { toast('ملف غير صالح'); } }; r.readAsText(t.files[0]); }
+});
+/* ---------- الطباعة ---------- */
+function viewPrint() {
+  const O = ST.wsOpt; let h = '';
+  if (O.rep) { const s = DB.students.find(x => x.id === O.rep); h = `<h1>تقرير الطالب: ${esc(s.name)}</h1><p>${esc(allGrades()[s.grade] || '')} — ${new Date().toLocaleDateString('ar-SA')}</p><table class="tbl">${allSkills().map(x => x.objs.filter(o => !o.hidden).map(o => { const p = (s.prog || {})[o.id]; return `<tr><td>${esc(x.title)}</td><td>${esc(o.t)}</td><td>${STL[status(s.id, o)][0]}</td><td>${p && p.best != null ? toAr(p.best) + '٪' : '—'}</td></tr>`; }).join('')).join('')}</table>`; }
+  else {
+    const [sk, o] = objById(O.o); const gen = G[o.gen], qs = gen(o.p, O.n);
+    h = `<h1>${esc(sk.title)}</h1><p class="ot">${esc(o.t)}</p><p>الاسم: ____________________ التاريخ: __________ الدرجة: ____ / ${toAr(qs.length)}</p>` + qs.map((q, i) => `<div class="pq"><b>${toAr(i + 1)})</b> ${printQ(q)}</div>`).join('');
+    if (O.ans) h += `<div class="pb"></div><h2>مفتاح الإجابات</h2>` + qs.map((q, i) => `<p>${toAr(i + 1)}) ${ansText(q)}</p>`).join('');
+  }
+  return `<section class="printarea"><div class="noprint row"><button class="big" data-t="back">➡️ رجوع</button><button class="big pri" onclick="window.print()">🖨️ طباعة</button></div>${h}</section>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-t="back"]')) { ST.tab = ST.wsOpt && ST.wsOpt.rep ? 'students' : 'ws'; go('teacher'); } });
+function printQ(q) {
+  const t = `<span>${esc(q.prompt).replace('اسمع ثم اختر','(يقرأ المعلم) ثم اختر').replace('اسمع الكلمة ثم','(يُملي المعلم) الكلمة ثم').replace('اسمع واكتب','(يُملي المعلم) واكتب')}</span>`; const c = q.ctx ? `<div class="ctx">${q.ctx}</div>` : '';
+  if (q.type === 'mcq') return t + c + `<div class="popts">${q.opts.map(o => `<span>◯ ${o.l}</span>`).join('')}</div>`;
+  if (q.type === 'num') return t + c + `<div class="pl">الجواب: ${q.fields.map(f => `${f || ''} ________`).join('   ')}</div>`;
+  if (q.type === 'order') return t + c + `<div class="popts">${q.items.map(i => `<span class="pt">${esc(i.l)}</span>`).join('')}</div><div class="pl">________________________</div>`;
+  if (q.type === 'classify') return t + `<div class="popts">${q.items.map(i => `<span class="pt">${esc(i.w)}</span>`).join('')}</div><div class="popts">${q.baskets.map(b => `<span class="pbox">${esc(b.l)}<br><br></span>`).join('')}</div>`;
+  if (q.type === 'trace') return t + `<div class="ptrace">${q.glyph}</div>`;
+  if (q.type === 'write') return t + (q.text ? `<div class="textbox">${esc(q.text)}</div>` : '<div class="muted">(يُملى على الطالبة)</div>') + '<div class="plines"></div>';
+  if (q.type === 'readtext') return t + `<div class="textbox long">${esc(q.text)}</div><div class="pl">عدد الكلمات الصحيحة: ____ / ${toAr(q.words)}</div>`;
+  return t;
+}
+const ansText = q => q.type === 'mcq' ? q.opts[q.ans].l : q.type === 'num' ? q.ans.map(toAr).join(' / ') : q.type === 'order' ? q.ans.map(k => (q.items.find(i => String(i.k) === String(k)) || {}).l).join(' ') : q.type === 'classify' ? q.items.map(i => `${i.w} ← ${q.baskets.find(b => b.id === i.c).l}`).join('، ') : (q.reveal || q.glyph || '—');
+const _origRender = render;
+render = function () { if (SRV.on && !SRV.code && ST.view !== 'class') ST.view = 'class'; if (ST.view === 'teacher-ws') { ST.tab = 'ws'; ST.view = 'teacher'; } if (ST.view === 'teacher' && !ST.teacherOn) { return teacherEntry(); } _origRender(); };
+
+/* ---------- إقلاع ---------- */
+boot();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { }
+</script><script>/* ===== نسخة الموقع المفتوح: بلا معلم ولا حسابات ولا درجات ولا حفظ بيانات الطالب ===== */
+(function () {
+  const realFetch = window.fetch; window.fetch = (u, o) => (typeof u === 'string' && u.startsWith('/api/')) ? Promise.reject(new Error('open')) : realFetch(u, o);
+  SRV.on = false;
+  DB.students = [{ id: 'guest', name: '', grade: '1', av: '🌱', prog: {} }]; ST.sid = 'guest'; ST.view = 'home';
+  // الإعدادات فقط (سرعة الصوت والمؤثرات) تُحفظ على الجهاز؛ لا شيء آخر
+  save = function () { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, students: [], teacher: { h: null }, custom: EMPTYC(), settings: DB.settings })); } catch (e) { } };
+
+  topbar = function () { return `<header><button class="logo" data-a="home">🌱 <b>منصة يسير التعليمية</b></button><div class="hb"><button class="ib" data-a="settings" aria-label="الإعدادات">⚙️</button></div></header>`; };
+
+  viewHome = function () {
+    const subs = allSubjects();
+    return `<section class="card center"><div class="hero">🌱</div><h1>أهلًا بك! هيّا نتعلّم</h1><p class="muted">اختر المادة، ثم اختر أي مهارة تحبّ أن تتدرّب عليها. لا درجات ولا وقت محدّد — جرّب كما تشاء.</p>
+    <div class="grid2">${Object.entries(subs).map(([k, v]) => `<button class="big sub" style="--c:${v.color || '#25566a'}" data-a="subj" data-k="${k}"><span class="ico">${v.icon || '📘'}</span>${esc(v.name)}<small>${toAr(allSkills().filter(x => x.s === k).length)} مهارة</small></button>`).join('')}</div>
+    ${!HAS_AR && 'speechSynthesis' in window ? '<p class="warn">⚠️ لم يُعثر على صوت عربي في هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات الجهاز ليعمل الصوت.</p>' : ''}${!('speechSynthesis' in window) ? '<p class="warn">⚠️ هذا المتصفح لا يدعم القراءة الصوتية.</p>' : ''}
+    <p class="muted small">🔒 لا نطلب اسمًا ولا نحفظ أي معلومات عنك.</p></section>`;
+  };
+  viewSkills = function () {
+    const subj = allSubjects()[ST.subj], gr = allGrades();
+    let list = allSkills().filter(x => x.s === ST.subj && x.objs.some(o => !o.hidden));
+    if (ST.grade !== 'all') list = list.filter(x => String(x.g) === String(ST.grade));
+    return `<section><div class="bar"><button class="ib" data-a="home">➡️</button><h2>${subj.icon || ''} ${esc(subj.name)}</h2></div>
+    <div class="chips">${['all', ...Object.keys(gr)].map(k => `<button class="chip ${String(ST.grade) === String(k) ? 'on' : ''}" data-a="grade" data-k="${k}">${k === 'all' ? 'كل الصفوف' : esc(gr[k])}</button>`).join('')}</div>
+    <div class="list">${list.map(x => `<button class="skill" data-a="skill" data-id="${x.id}"><span class="gt">${esc(gr[x.g] || '')}</span><b>${esc(x.title)}</b></button>`).join('') || '<p class="muted">لا توجد مهارات في هذا الاختيار.</p>'}</div></section>`;
+  };
+  viewSkill = function () {
+    const sk = skillById(ST.skill), ex = EX[sk.vis] || ['', () => ''];
+    const objs = sk.objs.filter(o => !o.hidden);
+    return `<section><div class="bar"><button class="ib" data-a="subj" data-k="${sk.s}">➡️</button><h2>${esc(sk.title)}</h2></div>
+    <div class="card"><div class="row between"><b>🎓 شرح مبسّط</b><button class="chip" data-a="say" data-t="${esc(ex[0])}">🔊 استمع</button></div><p class="expl">${ex[0]}</p>${ex[1]()}</div>
+    ${sk.book ? '<p class="note">📘 كلمات ونصوص هذه المهارة تدريبية عامة وليست من الكتاب المقرر.</p>' : ''}
+    <h3>اختر تدريبًا</h3><div class="list">${objs.map(o => `<div class="obj"><div class="ot">${esc(o.t)}</div>${o.T ? '<p class="muted">🗣️ في هذا التدريب تقرأ أو تكتب بنفسك، ويمكنك الاستعانة بمن حولك.</p>' : ''}<button class="big pri" data-a="start" data-id="${o.id}">▶️ ابدأ التدريب</button></div>`).join('')}</div>
+    <div class="row">${memAvail(sk) ? `<button class="big" data-a="mem" data-id="${sk.id}">🧩 لعبة الذاكرة</button>` : ''}<button class="big" data-a="ws" data-id="${sk.id}">🖨️ ورقة عمل للطباعة</button></div></section>`;
+  };
+  rateHTML = function (q) {
+    return (q.type === 'readtext' ? '<p class="muted">اقرأ بصوت عالٍ، ثم اضغط للمتابعة.</p>' : '<p class="muted">اكتب بإصبعك أو على الورق، ثم اضغط للمتابعة.</p>') + `<button class="big pri" data-a="skipq">✔ انتهيت — التالي ⬅️</button>`;
+  };
+  finish = function () { const S = ST.sess; S.pct = null; S.mastered = true; go('res'); sfxWin(); confetti(); };
+  viewRes = function () {
+    const S = ST.sess, nx = nextObj(), m = pick(['أحسنتَ! أكملتَ التدريب 🏆', 'عمل رائع! 🌟', 'أنت بطل! 🎉']);
+    setTimeout(() => say(m.replace(/[🏆🌟🎉]/g, '')), 500);
+    return `<section class="card center"><div class="stars">${[1, 2, 3].map(() => '<span class="on">⭐</span>').join('')}</div><h1>${m}</h1><p class="muted">لا درجات هنا — يمكنك التدرّب مرة أخرى بأسئلة جديدة متى شئت.</p><div class="row"><button class="big pri" data-a="again">🔁 تدريب جديد</button>${nx ? `<button class="big" data-a="start" data-id="${nx.id}">التدريب التالي ⬅️</button>` : ''}<button class="big" data-a="skill" data-id="${S.sk.id}">رجوع للمهارة</button></div></section>`;
+  };
+  // ورقة عمل لكل المهارة (بلا معلم)
+  viewPrint = function () {
+    const sk = skillById(ST.wsSkill); let h = '', key = '';
+    h = `<h1>${esc(sk.title)}</h1><p>الاسم: ____________________ التاريخ: __________</p>`;
+    sk.objs.filter(o => !o.hidden).forEach(o => {
+      let qs = []; try { qs = (o.gen === 'customWords' ? G.customWords : G[o.gen])(o.p, 5); } catch (e) { }
+      if (!qs.length) return;
+      h += `<h3 class="ot">${esc(o.t)}</h3>` + qs.map((q, i) => `<div class="pq"><b>${toAr(i + 1)})</b> ${printQ(q)}</div>`).join('');
+      key += `<h4>${esc(o.t)}</h4>` + qs.map((q, i) => `<p>${toAr(i + 1)}) ${ansText(q)}</p>`).join('');
+    });
+    h += `<div class="pb"></div><h2>مفتاح الإجابات</h2>${key}`;
+    return `<section class="printarea"><div class="noprint row"><button class="big" data-t="back">➡️ رجوع</button><button class="big pri" onclick="window.print()">🖨️ طباعة</button></div>${h}</section>`;
+  };
+  document.addEventListener('click', e => {
+    const w = e.target.closest('[data-a="ws"]'); if (w) { e.stopImmediatePropagation(); ST.wsSkill = w.dataset.id; return go('print'); }
+    if (e.target.closest('[data-t="back"]')) { e.stopImmediatePropagation(); return go('skill', { skill: ST.wsSkill }); }
+  }, true);
+  render();
+})();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
